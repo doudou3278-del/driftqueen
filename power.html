@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>动力套装手册 | Drift Queen</title>
+<meta name="description" content="ZOOM24 外转子电机和 AM32 电调使用手册">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/power-i.woff2" crossorigin>
+<style>/* Saira, Noto Sans SC: SIL OFL 1.1 */@font-face{font-family:Saira;font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/power-n.woff2) format("woff2")}@font-face{font-family:Saira;font-style:italic;font-weight:900;font-stretch:125%;font-display:swap;src:url(assets/power-i.woff2) format("woff2")}@font-face{font-family:"Noto Sans SC";font-weight:400 900;font-display:swap;src:url(assets/power-z.woff2) format("woff2")}</style>
+<style>
+@property --g{syntax:'<color>';inherits:true;initial-value:#a3151b}
+@property --d1{syntax:'<color>';inherits:true;initial-value:#ff3b3d}
+@property --d2{syntax:'<color>';inherits:true;initial-value:#c9242a}
+@property --d3{syntax:'<color>';inherits:true;initial-value:#4a1012}
+@property --gr{syntax:'<color>';inherits:true;initial-value:#d2e63c}
+body{margin:0;background:#160b36}
+a{color:#fff;text-decoration:none}a:hover{color:#ffb9b5}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
+.z{transition:--gr .8s ease,--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
+.c0{--gr:#d2e63c;--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
+.c1{--gr:#ff9436;--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
+.c2{--gr:#8fd8f7;--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
+.h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
+.zh .e,.en .c{display:none}
+.zh .lz,.en .le{background:#fff;color:#141112}
+.nv a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}
+@keyframes popa{0%{opacity:0;scale:.3;rotate:-14deg}70%{opacity:1;scale:1.06}100%{scale:1;rotate:0deg}}
+@keyframes popb{0%{opacity:0;scale:.3;rotate:-14deg}70%{opacity:1;scale:1.06}100%{scale:1;rotate:0deg}}
+.a .pp{animation:popa .5s cubic-bezier(.3,.9,.4,1) backwards}.b .pp{animation:popb .5s cubic-bezier(.3,.9,.4,1) backwards}
+.li a{color:#fff}.li a:hover{color:#d8ee4a}.li a.ol,.li a.ol:hover{color:#160b36}
+@media(max-width:700px){
+.hd{padding-top:14px!important;padding-bottom:0!important;justify-content:space-between}.hd img{width:112px!important}
+.nv{order:3;width:100%;justify-content:space-between;gap:0!important}
+.sec{padding-top:64px!important;padding-bottom:64px!important}.toc a{flex:1 1 40%;justify-content:center}
+.kg>*{flex-basis:calc(50% - 6px)!important}.sn button{flex:1 1 0;padding:0!important}
+.big{display:none!important}.pr{grid-template-columns:minmax(0,1fr)!important}.ftc{width:44vw!important}.ft{padding-top:72px!important}
+}
+@media(prefers-reduced-motion:reduce){.pp{animation:none!important}}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div class="z {{ look }}" style="font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 17px; line-height: 1.6; color: #ffffff; background: #160b36; overflow: hidden">
+<header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 20px clamp(20px, 4.4vw, 64px); background: #160b36">
+<a href="./" aria-label="Drift Queen 首页 Home" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
+<nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
+<a href="./"><span class="c">首页</span><span class="e" lang="en">Home</span></a>
+<a href="zoom24.html"><span class="c">车架结构</span><span class="e" lang="en">Chassis</span></a>
+<a href="electronics.html" aria-current="page"><span class="c">电子设备</span><span class="e" lang="en">Electronics</span></a>
+<a href="#contact"><span class="c">购买</span><span class="e" lang="en">Buy</span></a>
+</nav>
+<div style="margin-left: auto; display: flex; border: 1px solid #ffffff; font-size: 15px; font-weight: 600">
+<button type="button" class="lz" onClick="{{ toZh }}" style="height: 44px; padding: 0 16px; border: 0">中文</button>
+<button type="button" class="le" onClick="{{ toEn }}" style="height: 44px; padding: 0 16px; border: 0">English</button>
+</div>
+</header>
+<section id="top" class="li" style="position: relative; overflow: hidden; background: #8fd8f7; color: #160b36; padding: 64px clamp(20px, 4.4vw, 64px) 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 32px 48px">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 74% 50%, rgba(255,255,255,.22) 0deg 5deg, transparent 5deg 15deg)"></div>
+<div style="position: relative; flex: 1 1 min(100%, 440px); min-width: 0">
+<h1 class="h" style="margin: 0; font-size: clamp(52px, 8.4vw, 132px); line-height: 1.02; letter-spacing: -0.02em"><span class="c">动力套装<br>手册</span><span class="e" lang="en">Power set<br>manual</span></h1>
+<p style="margin: 20px 0 28px; max-width: 460px; font-weight: 600; font-size: 19px"><span class="c">ZOOM24 外转子无感无刷电机和 AM32 电调。官方套装一般焊好相线就能用，不用调参。</span><span class="e" lang="en">ZOOM24 sensorless outrunner motor and AM32 ESC. Once the phase wires are soldered, the official set normally runs without tuning.</span></p>
+<nav class="toc" aria-label="手册目录 Contents" style="display: flex; flex-wrap: wrap; gap: 10px">
+<a href="#use" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; background: #160b36"><span class="c">怎么用</span><span class="e" lang="en">How to use</span></a>
+<a href="#tune" class="ol" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; border: 2px solid #160b36"><span class="c">怎么调参</span><span class="e" lang="en">Tuning</span></a>
+<a href="#size" class="ol" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; border: 2px solid #160b36"><span class="c">尺寸</span><span class="e" lang="en">Dimensions</span></a>
+<a href="assets/zoom24-power-manual.pdf" class="ol" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; border: 2px solid #160b36"><span class="c">原版 PDF</span><span class="e" lang="en">Original PDF</span></a>
+</nav>
+</div>
+<div class="{{ ab }}" style="position: relative; flex: 1 1 min(100%, 440px); min-width: 0; display: flex; align-items: center; justify-content: center">
+<img class="pp" src="img/pw_motor.webp" alt="紫色外转子电机，标有 6000KV" style="width: 52%; height: auto; margin-right: -3%">
+<img class="pp" src="img/pw_esc.webp" alt="紫色 AM32 电调" style="width: 50%; height: auto; margin-top: 16%; animation-delay: .14s">
+</div>
+</section>
+
+<section class="sec" style="background: #ff9436; color: #160b36; padding: 80px clamp(20px, 4.4vw, 64px)">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">先看这几条</span><span class="e" lang="en">Read this first</span></h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px 48px; margin-top: 36px; font-weight: 600; font-size: 19px">
+<p style="margin: 0; padding-top: 18px; border-top: 4px solid #160b36"><span class="c">请先读完手册再使用，确保顺利和人身安全。不按使用方法或安全方法操作造成的损坏或事故，不承担相应责任。</span><span class="e" lang="en">Read this manual before use, for smooth running and your own safety. We are not responsible for damage or accidents caused by not following the usage or safety instructions.</span></p>
+<p style="margin: 0; padding-top: 18px; border-top: 4px solid #160b36"><span class="c">使用前确认动力搭配合理，避免超载损坏。</span><span class="e" lang="en">Before use, make sure the power setup is a sensible match, to avoid damage from overloading.</span></p>
+<p style="margin: 0; padding-top: 18px; border-top: 4px solid #160b36"><span class="c">电机线是自己焊的，请仔细检查焊点，确保连接可靠，以免失控或损坏。</span><span class="e" lang="en">You solder the motor wires yourself, so check every joint carefully. A bad connection can cause loss of control or damage.</span></p>
+</div>
+</section>
+
+<section id="box" class="sec" style="background: #efeae0; color: #160b36; padding: 96px clamp(20px, 4.4vw, 64px)">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">盒子里有什么</span><span class="e" lang="en">In the box</span></h2>
+<div class="kg {{ ab }}" style="display: flex; flex-wrap: wrap; gap: 12px; margin: 40px 0 36px">
+<sc-for list="{{ kit }}" as="k" hint-placeholder-count="5">
+<div style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; background: #ffffff; padding: 18px 16px 16px; border-radius: 18px">
+<div style="height: 130px; display: flex; align-items: center; justify-content: center"><img class="pp" src="{{ k.src }}" alt="" style="max-width: 100%; max-height: 130px; width: auto; height: auto; animation-delay: {{ k.d }}"></div>
+<p style="margin: 14px 0 0; font-weight: 800; line-height: 1.35">{{ k.name }}</p>
+</div>
+</sc-for>
+</div>
+<ul style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 14px 48px; font-weight: 600">
+<li><span class="c">电调电源线已经焊好，非必要不要拆焊，以免损坏。</span><span class="e" lang="en">The ESC power cord is already soldered. Do not desolder it unless necessary, to avoid damage.</span></li>
+<li><span class="c">电机和电调有紫、红、黑三种配色。</span><span class="e" lang="en">Motor and ESC come in purple, red and black.</span></li>
+<li><span class="c">电调连接线的插头有绿、黄、蓝、红四种颜色，随机发放。</span><span class="e" lang="en">The ESC wire plug comes in green, yellow, blue or red, picked at random.</span></li>
+<li><span class="c">调参连接线两头都能用，不分正反。</span><span class="e" lang="en">Either end of the parameter wire works. There is no right way round.</span></li>
+</ul>
+</section>
+
+<section id="size" class="sec" style="background: #160b36; padding: 96px clamp(20px, 4.4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">尺寸</span><span class="e" lang="en">Dimensions</span></h2>
+<div role="group" aria-label="选择部件 Part" style="display: flex">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="height: 52px; padding: 0 28px; border: 2px solid #8fd8f7; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 800; font-size: 18px">{{ t.name }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px; margin-top: 40px">
+<div class="{{ ab }}" style="flex: 1.7 1 min(100%, 440px); min-width: 0"><img src="{{ draw }}" alt="{{ drawAlt }}" style="display: block; width: 100%; height: auto"></div>
+<dl style="flex: 1 1 min(100%, 280px); min-width: 0; margin: 0; font-size: 19px">
+<sc-for list="{{ dims }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; gap: 20px; padding: 13px 0; border-top: 1px solid #4a3a86"><dt style="flex: 1 1 0; color: #cbbdf5">{{ r.k }}</dt><dd style="margin: 0; font-weight: 800">{{ r.v }}</dd></div>
+</sc-for>
+</dl>
+</div>
+</section>
+
+<section id="use" class="sec" style="background: #d2e63c; color: #160b36; padding: 96px clamp(20px, 4.4vw, 64px)">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">五步用起来</span><span class="e" lang="en">Running in five steps</span></h2>
+<div class="sn" role="group" aria-label="使用步骤 Steps" style="display: flex; gap: 8px; margin: 36px 0 32px; max-width: 520px">
+<sc-for list="{{ useNav }}" as="s" hint-placeholder-count="5">
+<button type="button" aria-pressed="{{ s.on }}" aria-label="{{ s.label }}" onClick="{{ s.pick }}" style="height: 54px; padding: 0 26px; border: 2px solid #160b36; background: {{ s.bg }}; color: {{ s.fg }}; font-weight: 900; font-size: 20px">{{ s.n }}</button>
+</sc-for>
+</div>
+<div style="display: flex; align-items: center; gap: 40px 72px">
+<div aria-live="polite" style="flex: 1.5 1 0; min-width: 0; min-height: 330px; max-width: 900px">
+<h3 class="h" style="margin: 0 0 14px; font-size: clamp(30px, 4vw, 54px); line-height: 1.15">{{ use.t }}</h3>
+<p style="margin: 0; font-size: 20px; font-weight: 600">{{ use.p }}</p>
+<ol style="margin: 18px 0 0; padding: 0; list-style: none; font-weight: 700; font-size: 19px">
+<sc-for list="{{ use.l }}" as="x" hint-placeholder-count="0">
+<li style="display: flex; gap: 14px; padding: 11px 0; border-top: 2px solid #160b36"><span class="h" style="flex: none; min-width: 26px">{{ x.n }}</span><span>{{ x.t }}</span></li>
+</sc-for>
+</ol>
+</div>
+<img class="big" src="img/pw_esc.webp" alt="电调，三个相线焊盘标着 A、B、C" style="flex: 1 1 0; min-width: 0; width: 100%; max-width: 440px; height: auto">
+</div>
+<div style="display: flex; gap: 10px; margin-top: 28px">
+<button type="button" onClick="{{ useBack }}" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; justify-content: center; border: 2px solid #160b36; background: none"><span class="c">上一步</span><span class="e" lang="en">Back</span></button>
+<button type="button" onClick="{{ useNext }}" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; justify-content: center; border: 0; background: #160b36; color: #ffffff"><span class="c">下一步</span><span class="e" lang="en">Next</span></button>
+</div>
+</section>
+
+<section id="tune" class="sec" style="background: #c6b3ff; color: #160b36; padding: 96px clamp(20px, 4.4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 56px">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">调参</span><span class="e" lang="en">Tuning</span></h2>
+<p style="margin: 0; max-width: 520px; font-weight: 600"><span class="c">需要 Windows 电脑，软件包找客服或群友要。除电机 KV 值外，其他参数尽可能少动。</span><span class="e" lang="en">You need a Windows PC. Ask customer service or the group for the software package. Apart from motor KV, change as little as possible.</span></p>
+</div>
+<div class="sn" role="group" aria-label="调参步骤 Steps" style="display: flex; gap: 8px; margin: 36px 0 32px; max-width: 620px">
+<sc-for list="{{ tuneNav }}" as="s" hint-placeholder-count="6">
+<button type="button" aria-pressed="{{ s.on }}" aria-label="{{ s.label }}" onClick="{{ s.pick }}" style="height: 54px; padding: 0 26px; border: 2px solid #160b36; background: {{ s.bg }}; color: {{ s.fg }}; font-weight: 900; font-size: 20px">{{ s.n }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 32px 64px">
+<div aria-live="polite" style="flex: 1 1 min(100%, 380px); min-width: 0">
+<h3 class="h" style="margin: 0 0 14px; font-size: clamp(30px, 3.6vw, 50px); line-height: 1.15">{{ tune.t }}</h3>
+<p style="margin: 0; font-size: 19px; font-weight: 600">{{ tune.p }}</p>
+<ol style="margin: 18px 0 0; padding: 0; list-style: none; font-weight: 700">
+<sc-for list="{{ tune.l }}" as="x" hint-placeholder-count="3">
+<li style="display: flex; gap: 14px; padding: 11px 0; border-top: 2px solid #160b36"><span class="h" style="flex: none; min-width: 26px">{{ x.n }}</span><span style="min-width: 0; overflow-wrap: anywhere">{{ x.t }}</span></li>
+</sc-for>
+</ol>
+<sc-if value="{{ tune.w }}" hint-placeholder-val="{{ false }}"><p style="margin: 20px 0 0; padding: 16px 18px; background: #160b36; color: #ffffff; font-weight: 700">{{ tune.w }}</p></sc-if>
+<div style="display: flex; gap: 10px; margin-top: 28px">
+<button type="button" onClick="{{ tuneBack }}" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; justify-content: center; border: 2px solid #160b36; background: none"><span class="c">上一步</span><span class="e" lang="en">Back</span></button>
+<button type="button" onClick="{{ tuneNext }}" style="display: inline-flex; align-items: center; min-height: 56px; box-sizing: border-box; padding: 0 28px; font-weight: 800; font-size: 18px; justify-content: center; border: 0; background: #160b36; color: #ffffff"><span class="c">下一步</span><span class="e" lang="en">Next</span></button>
+</div>
+</div>
+<div class="{{ tab }}" style="flex: 1 1 min(100%, 380px); min-width: 0">
+<sc-if value="{{ tune.pic }}" hint-placeholder-val="{{ true }}"><img class="pp" src="{{ tune.pic }}" alt="{{ tune.t }}" style="display: block; width: 100%; max-width: 560px; height: auto; border: 8px solid #ffffff; box-sizing: border-box"></sc-if>
+<sc-if value="{{ tune.chain }}" hint-placeholder-val="{{ false }}">
+<div style="display: grid; gap: 12px; max-width: 460px">
+<sc-for list="{{ tune.chain }}" as="c" hint-placeholder-count="3">
+<div class="pp" style="display: flex; align-items: center; gap: 20px; padding: 14px 20px; background: #ffffff; border-radius: 18px; font-weight: 800; animation-delay: {{ c.d }}"><span style="flex: none; width: 120px; height: 84px; display: flex; align-items: center; justify-content: center"><img src="{{ c.src }}" alt="" style="max-width: 120px; max-height: 84px; width: auto; height: auto"></span><span>{{ c.t }}</span></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</div>
+</section>
+
+<section id="params" class="sec" style="background: #160b36; padding: 96px clamp(20px, 4.4vw, 64px)">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 20px 40px">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">参数对照</span><span class="e" lang="en">Settings explained</span></h2>
+<div role="group" aria-label="软件页面 Page" style="display: flex">
+<sc-for list="{{ pages }}" as="t" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="height: 52px; padding: 0 28px; border: 2px solid #d2e63c; background: {{ t.bg }}; color: {{ t.fg }}; font-weight: 800; font-size: 18px">{{ t.name }}</button>
+</sc-for>
+</div>
+</div>
+<p style="margin: 24px 0 28px; max-width: 760px; color: #e4dcff; font-weight: 500">{{ pageNote }}</p>
+<div class="pr" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 64px">
+<sc-for list="{{ params }}" as="r" hint-placeholder-count="10">
+<div style="display: flex; align-items: baseline; gap: 16px; padding: 13px 0; border-top: 1px solid #4a3a86"><span style="flex: 1 1 0; min-width: 0"><span style="display: block; font-weight: 800; font-size: 19px">{{ r.a }}</span><span style="display: block; color: #cbbdf5; font-size: 15px">{{ r.b }}</span></span><span style="flex: none; font-weight: 800; color: #d2e63c">{{ r.v }}</span></div>
+</sc-for>
+</div>
+</section>
+<footer id="contact" class="ft" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 90% at 82% 90%, #ff6a2b 0%, #d63a4a 34%, #5a1fa8 74%, transparent 100%), #1f0f55; padding: 104px clamp(20px, 4.4vw, 64px) 36px">
+<img class="ftc" src="img/s13.webp" alt="" aria-hidden="true" style="position: absolute; right: 4%; bottom: 40px; width: 32vw; height: auto; transform: rotate(-5deg)">
+<div style="position: relative">
+<img src="img/dq.webp" alt="Drift Queen" style="display: block; width: min(430px, 76vw); height: auto">
+<p style="margin: 28px 0 24px; max-width: 420px; font-weight: 500"><span class="c">淘宝店铺「蚊车宅急送」。</span><span class="e" lang="en">Sold on Taobao by 蚊车宅急送.</span></p>
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 58px; padding: 0 36px; background: #d8ee4a; color: #160b36; font-weight: 800; font-size: 19px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<p style="margin: 96px 0 0; font-size: 15px">© 2026 Drift Queen</p>
+</div>
+</footer>
+</div>
+</template>
+<div id="root"></div>
+<script>(()=>{var h,re,ge,S,V,L,ie,A,le,z,q,ye,E=Symbol.for("pv"),B={},R=[],ve=/^m(i|n|o|s|text|space)$/,se=Array.isArray,O=R.slice,U=Object.assign;function M(_){_&&_.parentNode&&_.remove()}function G(_,e,t){var u,r,n,s={},i=arguments.length;for(n in e)n=="key"?u=e[n]:n=="ref"&&typeof _!="function"?r=e[n]:s[n]=e[n];return i>2&&(s.children=i>3?O.call(arguments,2):t),D(_,s,u,r,null)}function D(_,e,t,u,r){var n={type:_,props:e,key:t,ref:u,__k:null,__:null,__b:0,__e:null,__c:null,constructor:E,__v:r||++re,__i:-1,__u:0};return!r&&h.vnode&&h.vnode(n),n}function F(_){return _.children}function W(_,e){this.props=_,this.context=e,this.__g=0}function N(_,e){if(e!=null){for(var t;e<_.__k.length;e++)if((t=_.__k[e])&&t.__e)return t.__e;if(typeof _.type!="function"||_.props.__P)return null}return _.__&&N(_.__,_.__i+1)}function oe(_){(8&_.__g||(_.__g|=8,S.push(_),L++))&&V==h.debounceRendering||((V=h.debounceRendering)||queueMicrotask)(ce)}function ce(){try{for(var _,e,t,u,r,n,s,i=1;S.length;)if(h.__k&&h.__k(),S.length>i&&S.sort(ie),_=S.shift(),i=S.length,_&&8&_.__g&&(r=_.__P)&&(u=(e=_.__v).__e,n=[],s=[],(t=U({constructor:E},e)).__v=e.__v+1,h.vnode&&h.vnode(t),J(r,t,e,_.__n,r.namespaceURI,32&e.__u?[u]:null,n,u||N(e),32&e.__u,s),t.__v=e.__v,t.__.__k[t.__i]=t,he(n,t,s),e.__=e.__e=null,t.__e!=u))for(;(t=t.__)&&t.__c&&!t.props.__P;)t.__e=null,t.__k.some(function(c){return c&&(t.__e=c.__e)})}finally{(L=S.length)&&(V||queueMicrotask)(ce)}}function ae(_,e,t,u,r,n,s,i,c,v,l){var y,d,o,a,k,f,m,p=u.__k||R;for(se(e)||(e=[e]),c=ke(t,e,p,c,f=e.length),y=0;y<f;y++)(o=t.__k[y])!=null&&(d=~o.__i&&p[o.__i]||B,o.__i=y,m=J(_,o,d,r,n,s,i,c,v,l),a=o.__e,(d.ref!=o.ref||8&d.__u)&&(d.ref&&K(d.ref,null,o,d),o.ref&&l.push(o.ref,o.__c||a,o)),k=k||a,!(4&o.__u)||o.__v&&c&&c==d.__e&&typeof o.type=="function"?typeof o.type=="function"&&m!==void 0?c=m:a&&(c=a.nextSibling):c=pe(o,c,_,!d.__v),d.__&&(d.__=d.__e=null),o.__u&=-21);return t.__e=k,c}function ke(_,e,t,u,r){var n,s,i,c,v,l,y,d,o,a=t.length,k=a,f=0,m=0,p=_.__k=Array(r);for(n=0;n<r;n++)(s=e[n])!=null&&typeof s!="boolean"&&typeof s!="function"?(typeof s!="object"||s.constructor===String?s=p[n]=D(null,s):se(s)?s=p[n]=D(F,{children:s}):s.constructor===E&&s.__b?s=p[n]=D(s.type,s.props,s.key,s.ref,s.__v):p[n]=s,c=n+f,s.__=_,s.__b=_.__b+1,i=null,~(v=s.__i=be(s,t,c,k))&&(k--,(i=t[v])&&(i.__u|=2)),i&&i.__v?(s.__u|=16,v==c-1?f--:v==c+1?f++:v!=c&&(v>c?f--:f++,m=1)):(~v||(r>a?f--:r<a&&f++),typeof s.type!="function"&&(s.__u|=4))):p[n]=null;if(m){for(l=[],y=[],n=0;n<r;n++)if((s=p[n])&&16&s.__u){for(f=0,d=l.length;f<d;)l[o=f+d>>1]<s.__i?f=o+1:d=o;l[f]=s.__i,y[n]=f+1}for(f=l.length;n--;)y[n]&&(y[n]==f?f--:p[n].__u|=4)}if(k)for(n=0;n<a;n++)!(i=t[n])||2&i.__u||(i.__e==u&&(u=N(i)),Q(i,i));return u}function pe(_,e,t,u){var r,n,s,i,c;if(typeof _.type=="function"){if(_.props.__P)return e;if(r=_.__k)for(n=0;n<r.length;n++)(s=r[n])&&(s.__=_,e=pe(s,e,t,!1));return e}for(e&&!e.parentNode&&(e=N(_))&&!e.parentNode&&(e=null),i=_.__e,c=e;c&&c.nodeType==8;)c=c.nextSibling;for(i!=c&&(!u&&t.moveBefore&&i.parentNode?t.moveBefore(i,e):t.insertBefore(i,e||null)),e=i;(e=e&&e.nextSibling)&&e.nodeType==8&&!e.data.startsWith("$s"););return e}function be(_,e,t,u){var r,n=_.key,s=_.type,i=e[t],c=i&&!(2&i.__u);if(i===null&&n==null||c&&n==i.key&&s==i.type)return t;if(u>(c?1:0)){for(r=t-1;r>=0;r--)if((i=e[r])&&!(2&i.__u)&&n==i.key&&s==i.type)return r;for(r=t+1;r<e.length;r++)if((i=e[r])&&!(2&i.__u)&&n==i.key&&s==i.type)return r}return-1}function ue(_,e,t){t==null&&(t=""),e[0]=="-"?_.setProperty(e,t):_[e]=t}function $(_,e,t,u,r){var n,s;if(e=="style")if(typeof t=="string")_.style.cssText=t;else{if(typeof u=="string"&&(_.style.cssText=u=""),u)for(e in u)t&&e in t||ue(_.style,e);if(t)for(e in t)u&&t[e]===u[e]||ue(_.style,e,t[e])}else if(e[0]=="o"&&e[1]=="n")typeof t!="function"&&(t=null),(_.__e||(_.__e={}))[e]=t,t&&typeof u=="function"||(s=q[e]||(q[e]=we(e)),(_.__a||(_.__a={}))[e]=z,n=e!=(e=e.replace(le,"$1")),(e=e.slice(2))[0]<"a"&&(e=e.toLowerCase()),t?_.addEventListener(e,s,n):_.removeEventListener(e,s,n));else{if(r=="http://www.w3.org/2000/svg")e=e.replace(/xlink(H|:h)/,"h").replace(/sName$/,"s");else if(e!="width"&&e!="height"&&e!="href"&&e!="list"&&e!="form"&&e!="tabIndex"&&e!="download"&&e!="rowSpan"&&e!="colSpan"&&e!="role"&&e!="popover"&&e in _)try{return void(_[e]=t==null?"":t)}catch(i){}if(typeof t=="function")return;t==null||t===!1&&e[4]!="-"?_.removeAttribute(e):_.setAttribute(e,e=="popover"&&t==1?"":t)}}function we(_){return function(e){var t=this.__e;if(t){if(t=t[_],e[A]==null)e[A]=z++;else if(e[A]<this.__a[_])return;return t(h.event?h.event(e):e)}}}function J(_,e,t,u,r,n,s,i,c,v){var l,y,d,o,a,k,f,m,p,b,g,j,ee,_e,P,te,C,T,x=e.type;if(e.constructor!==E)return null;128&t.__u&&(c=32&t.__u,l=t.__c.__z)&&(e.__u|=c,y=n=[],l.nodeType==8?i=I(l,n):n.push(l),i=n[0]||i),(l=h.__b)&&l(e);e:if(typeof x=="function"){d=s.length;try{if(m=e.props,p=(l=x.prototype)&&l.render,b=(l=x.contextType)&&u[l.__c],g=l?b?b.props.value:l.__:u,(o=t.__c)?(e.__c=o,2&o.__g&&(o.__g|=1)):(p?e.__c=o=new x(m,g):(e.__c=o=new W(m,g),o.constructor=x,o.render=Ce),b&&b.sub(o),o.state||(o.state={}),o.__n=u,o.__g|=8,o.__h=[],o.__k=[]),p&&(o.__s||(o.__s=o.state),x.getDerivedStateFromProps&&(o.__s==o.state&&(o.__s=U({},o.__s)),U(o.__s,x.getDerivedStateFromProps(m,o.__s)))),a=o.props,k=o.state,o.__v=e,t.__c){if(m!==a&&p&&!x.getDerivedStateFromProps&&o.componentWillReceiveProps&&o.componentWillReceiveProps(m,g),e.__v==t.__v&&!(8&o.__g)||!(4&o.__g)&&o.shouldComponentUpdate&&o.shouldComponentUpdate(m,o.__s,g)===!1){e.__v!=t.__v&&(o.props=m,o.state=o.__s,o.__g&=-9),e.__e=t.__e,e.__k=t.__k,e.__k.some(function(w){w&&(w.__=e)}),R.push.apply(o.__h,o.__k),o.__k=[],o.__h.length&&s.push(o),i=N(t);break e}o.componentWillUpdate&&o.componentWillUpdate(m,o.__s,g),p&&o.componentDidUpdate&&o.__h.push(function(){o.componentDidUpdate(a,k,f)})}else p&&!x.getDerivedStateFromProps&&o.componentWillMount&&o.componentWillMount(),p&&o.componentDidMount&&o.__h.push(o.componentDidMount);o.context=g,o.props=m,o.__P=_,o.__g&=-5,j=h.__r,ee=p?1:25;do o.__g&=-9,j&&j(e),l=o.render(o.props,o.state=o.__s,o.context);while(8&o.__g&&--ee);p&&(R.push.apply(o.__h,o.__k),o.__k=[]),o.state=o.__s,o.getChildContext&&(u=U({},u,o.getChildContext())),p&&t.__c&&o.getSnapshotBeforeUpdate&&(f=o.getSnapshotBeforeUpdate(a,k)),_e=l&&l.type===F&&l.key==null?l.props.children:l,m.__P&&(l=i,r=(_=m.__P).namespaceURI,c=n=null,t.props&&t.props.__P!=_&&(t.__k.some(function(w){w&&Q(w,w)}),t.__k=null),i=t.__k&&N(t,0)),i=ae(_,_e,e,t,u,r,n,s,i,c,v),m.__P&&(e.__e=null,i=l),e.__u&=-161,y&&y.some(M),o.__h.length&&s.push(o),1&o.__g&&(o.__g&=-4)}catch(w){if(s.length=d,e.__v=null,c||n)if(w&&w.then){if(e.__u|=128|c,n){for(~(C=n.indexOf(i||void 0))||(C=n.length);(T=n[C-1])&&T.nodeType==8;)C--;for(;C<n.length;C++)if(T=n[C])if(n[C]=null,P){if(T==te)break}else{if(T.nodeType!=8)break;T.data.startsWith("$s")&&(te=I(P=T))}}if(!P){for(;i&&i.nodeType==8&&i.nextSibling;)i=i.nextSibling;P=i}(l=I(P=e.__c.__z||(e.__c.__z=P)))?(e.__e=P,i=l):e.__e=i,i=i&&i.nextSibling}else n&&n.some(M);else e.__e=t.__e;e.__k||(e.__k=t.__k||[]),e.__k.some(function(ne){ne&&(ne.__=e)}),w&&w.then||fe(e),(l=t.__c)&&l.__v!=e&&((e.__c=l).__v=e),h.__e(w,e,t)}}else i=e.__e=xe(t.__e,e,t,u,r,n,s,c,v,_);return(l=h.diffed)&&l(e),i}function I(_,e){if(_&&_.nodeType==8&&_.data.startsWith("$s"))for(var t=1;_=_.nextSibling;){if(_.nodeType==8){if(_.data.startsWith("$s"))t++;else if(_.data.startsWith("/$s")&&!--t)return _}e&&e.push(_)}}function fe(_){_&&(_.__c&&(_.__c.__g|=4),_.__k&&_.__k.some(fe))}function he(_,e,t){for(var u=0;u<t.length;)K(t[u++],t[u++],t[u++]);h.__c&&h.__c(e,_),_.some(function(r){try{_=r.__h,r.__h=[],_.some(function(n){n.call(r)})}catch(n){h.__e(n,r.__v)}})}function xe(_,e,t,u,r,n,s,i,c,v){var l,y,d,o,a,k,f,m,p=t.props||B,b=e.props,g=e.type;if(g=="svg"?r="http://www.w3.org/2000/svg":g=="math"?r="http://www.w3.org/1998/Math/MathML":r||(r="http://www.w3.org/1999/xhtml"),n){for(l=0;l<n.length;l++)if((a=n[l])&&(g?a.localName==g:a.nodeType==3)){_=a,n[l]=null;break}}if(!_){if(m=v.ownerDocument||document,!g)return m.createTextNode(b);_=m.createElementNS(r,g,b.is?b:v),i&&(h.__m&&h.__m(e,n),i=!1),n=null}if(g){if(v=g=="template"&&_.content||_,n=g=="textarea"&&b.defaultValue!=null?null:n&&O.call(v.childNodes),!i&&n)for(p={},l=0;l<_.attributes.length;l++)p[(a=_.attributes[l]).name]=a.value;for(l in p)a=p[l],l=="dangerouslySetInnerHTML"?d=a:l=="children"||l in b||l=="value"&&"defaultValue"in b||l=="checked"&&"defaultChecked"in b||$(_,l,null,a,r);for(l in b)a=b[l],l=="children"?o=a:l=="dangerouslySetInnerHTML"?y=a:l=="value"?k=a:l=="checked"?f=a:i&&typeof a!="function"||p[l]===a||$(_,l,a,p[l],r);y?(i||d&&(y.__html==d.__html||y.__html==_.innerHTML)||(_.innerHTML=y.__html),e.__k=[]):(d&&(_.textContent=""),(g=="foreignObject"||r=="http://www.w3.org/1998/Math/MathML"&&ve.test(g))&&(r="http://www.w3.org/1999/xhtml"),ae(v,o,e,t,u,r,n,s,n?n[0]:t.__k&&N(t,0),i,c),n&&n.some(M)),i&&g!="textarea"||(l="value",g=="progress"&&k==null?_.removeAttribute(l):k==null||k===_[l]&&(g!="progress"||k)||$(_,l,k,p[l],r),l="checked",f!=null&&f!=_[l]&&$(_,l,f,p[l],r))}else p===b||i&&_.data==b||(_.data=b);return _}function K(_,e,t,u){try{typeof _=="function"?e?e.__x=_(e)||1:u&&(u=u.__c||u.__e)&&(e=u.__x)&&(u.__x=null,typeof e=="function"?e():_(null)):_.current=e}catch(r){h.__e(r,t)}}function Q(_,e,t){var u,r,n,s;if(h.unmount&&h.unmount(_),!(u=_.ref)||u.current&&u.current!=_.__e||K(u,null,e,_),u=_.__c){if(u.componentWillUnmount)try{u.componentWillUnmount()}catch(i){h.__e(i,e)}u.__P=u.__n=null}if(u=_.__k)for(s=0;s<u.length;s++)u[s]&&Q(u[s],e,typeof _.type!="function"||t&&!_.props.__P);t||((u=_.__c)&&(u=u.__z)&&(r=I(u,n=[]))&&(u==_.__e&&n.some(M),M(r),M(u)),M(_.__e)),_.__e=_.__c=_.__=null}function Ce(_,e,t){return this.constructor(_,t)}function de(_,e){var t,u,r,n;h.__&&h.__(_,e),e.nodeType==9&&(e=e.documentElement),u=(t=_&&32&_.__u)?null:e.__k,e.__k=D(F,{children:[_]}),r=[],n=[],J(e,e.__k,u||B,B,e.namespaceURI,u?null:e.firstChild?O.call(e.childNodes):null,r,u?u.__e:e.firstChild,t,n),he(r,e.__k,n),e.__k.props.children=null}h={__e:function(_,e,t,u){for(var r,n,s;e=e.__;)if((r=e.__c)&&(e=r.__v)&&!(1&r.__g)){r.__g|=4;try{if((s=(n=r.constructor)&&n.getDerivedStateFromError)&&r.setState(n.getDerivedStateFromError(_)),r.componentDidCatch&&(r.componentDidCatch(_,u||{}),s=1),s&&8&r.__g)return void(r.__g|=2)}catch(i){_=i}}throw L=0,_}},re=0,ge=function(_){return _!=null&&_.constructor===E},W.prototype.setState=function(_,e){var t=this.__s;t&&t!=this.state||(t=this.__s=U({},this.state)),typeof _=="function"&&(_=_(U({},t),this.props)),_&&(U(t,_),this.__v&&(e&&this.__k.push(e),oe(this)))},W.prototype.forceUpdate=function(_){this.__v&&(this.__g|=4,_&&this.__h.push(_),oe(this))},W.prototype.render=F,S=[],L=0,ie=function(_,e){return _.__v.__b-e.__v.__b},A=Symbol(),le=/(PointerCapture)$|Capture$/i,z=0,q={},ye=0;var Y=class extends W{render(){return H(Se.content,this.renderVals())}},Se=document.getElementById("tpl"),Z=(_,e)=>e.trim().split(".").reduce((t,u)=>t==null?t:t[u],_),Pe=/^\{\{([^}]*)\}\}$/,me=/\{\{(.*?)\}\}/g,X=(_,e)=>{let t=_.match(Pe);return t?Z(e,t[1]):_.replace(me,(u,r)=>{var n;return(n=Z(e,r))!=null?n:""})},H=(_,e)=>[..._.childNodes].map(t=>Te(t,e));function Te(_,e){if(_.nodeType===3)return _.data.includes("{{")?_.data.replace(me,(u,r)=>{var n;return(n=Z(e,r))!=null?n:""}):_.data;if(_.nodeType!==1)return null;if(_.localName==="sc-if")return X(_.getAttribute("value"),e)?H(_,e):null;if(_.localName==="sc-for"){let u=_.getAttribute("as");return(X(_.getAttribute("list"),e)||[]).map(r=>H(_,{...e,[u]:r}))}let t={};for(let u of _.attributes)t[u.name]=u.value.includes("{{")?X(u.value,e):u.value;return G(_.localName,t,H(_,e))}window.DCLogic=Y;window.mount=_=>{var t;let e=document.getElementById("root");de(G(_),e),location.hash&&((t=document.querySelector(location.hash))==null||t.scrollIntoView())};})();
+</script>
+<script>
+// 文字都是 [中文, 英文]
+const KIT = [
+  ['img/pw_motor.webp', '外转子无刷电机', 'Outrunner brushless motor'],
+  ['img/pw_esc.webp', 'AM32 固件无刷电调', 'AM32 ESC'],
+  ['img/pw_upd.webp', '调参器', 'Parameter updater'],
+  ['img/pw_w1.webp', '电调连接线', 'ESC wire'],
+  ['img/pw_w2.webp', '调参连接线', 'Parameter wire']
+];
+const DIMS = [
+  [['机身直径', 'Can diameter', '15.2 mm'], ['机身高', 'Can height', '17.6 mm'], ['底座厚', 'Mount thickness', '3.3 mm'], ['轴伸出', 'Shaft length', '9.8 mm'], ['轴径', 'Shaft diameter', '2.0 mm']],
+  [['长', 'Length', '22.5 mm'], ['宽', 'Width', '16.9 mm'], ['高', 'Height', '8.7 mm']]
+];
+const USE = [
+  { t: ['清点物品', 'Check the box'], p: ['打开包装，看内部物品有没有缺。缺了请及时联系客服补发。', 'Open the package and see if anything is missing. If so, contact customer service promptly for a replacement.'] },
+  { t: ['焊三根相线', 'Solder the three phase wires'], p: ['把无刷电机的 3 根相线焊到电调上。有能力的话，可以按电机到电调的距离自己调整线长。', 'Solder the three phase wires of the brushless motor. If you are able to, adjust their length to the distance between the ESC and the motor.'] },
+  { t: ['焊接小贴士', 'Soldering tips'], p: ['用恒温烙铁和优质焊锡，温度 380℃~400℃，刀头或马蹄头更好。', 'Use a constant-temperature iron at 380–400°C and quality solder. A knife or horseshoe tip works better.'],
+    l: [['烙铁头尽量大面积接触焊盘 3 秒或以上，再送锡。焊盘不粘锡就继续加热。', 'Press as much of the tip as you can on the pad for 3 seconds or more, then feed solder. If it does not stick, keep heating the pad.'], ['导线露出的导体也要先上锡。', 'Tin the exposed end of the wire too.'], ['烙铁头加一点新锡，放到导线和焊盘上，等两边的锡熔成一体，移开烙铁，等锡冷却凝固。', 'Add a little new solder to the tip and hold it on wire and pad until both melt into one. Remove the iron and let the solder cool and set.']] },
+  { t: ['通电，看方向', 'Power up and check direction'], p: ['用蚊车专用 2S、PH2.0 接口的电池插上电源口，短按按钮，电调启动并自检。轻推油门看车往哪边走。如果反了，三种办法选一种：', 'Plug in a 2S micro-car battery with a PH2.0 connector and press the button briefly. The ESC starts and checks itself. Push the throttle gently to see which way the car runs. If it is reversed, pick one of three fixes:'],
+    l: [['改遥控器方向。', 'Change the direction on the transmitter.'], ['任意调换电机其中 2 相的焊接顺序。', 'Swap the solder positions of any two motor phase wires.'], ['用调参器改电机的 CW/CCW（顺逆时针）方向。', 'Use the parameter updater to switch the motor between CW and CCW.']] },
+  { t: ['直接开', 'Go drive'], p: ['官方套装一般情况下可以直接使用。确实需要调参，再看下面的调参步骤。', 'The official set is generally ready to use as it is. If you do need to tune it, follow the tuning steps below.'] }
+];
+const TUNE = [
+  { t: ['装驱动', 'Install the driver'], p: ['向客服或群友要调参软件包（Windows 系统）。以管理员模式运行 CH341SER.EXE，点「安装」。', 'Get the tuning package for Windows from customer service or group members. Run CH341SER.EXE as administrator and click the install button.'], pic: 'img/pw_s1.webp' },
+  { t: ['按顺序插线', 'Connect in this order'], p: ['不用额外供电，注意先后顺序。全部插好后，调参器和电调都会亮灯。', 'No extra power supply is needed, but the order matters. When everything is connected, the updater and the ESC both light up.'],
+    l: [['调参连接线插到调参器上。', 'Plug the parameter wire into the updater.'], ['另一头插上电调。', 'Plug the other end into the ESC.'], ['最后把调参器插上电脑。', 'Plug the updater into the computer last.']],
+    chain: [['img/pw_upd.webp', '调参器', 'Updater'], ['img/pw_w2.webp', '调参连接线', 'Parameter wire'], ['img/pw_esc.webp', '电调', 'ESC']] },
+  { t: ['打开调参软件', 'Open the tuning tool'], p: ['打开文件夹 Esc_Config_Tool_1_82_WIN，右键 SerialPortConnector.exe，用管理员模式打开。', 'In the folder Esc_Config_Tool_1_82_WIN, right-click SerialPortConnector.exe and run it as administrator.'], pic: 'img/pw_s2.webp' },
+  { t: ['连接电调', 'Connect to the ESC'], p: ['按图里 1、2、3 的顺序来：', 'Follow 1, 2, 3 in the picture:'], pic: 'img/pw_s2.webp',
+    l: [['勾选 Direct Connect。', 'Tick Direct Connect.'], ['选择 COM x。具体数字每台电脑、甚至每个 USB 口都不一样。', 'Choose COM x. The number differs by computer and even by USB port.'], ['点 Connect 连接。', 'Click Connect.']] },
+  { t: ['读取并修改', 'Read and change settings'], p: ['在 Settings 页面点 M1，进入调参页面，各项意思看下面的参数对照。调完记得点 Save Settings 保存。', 'On the Settings page click M1 to open the parameters. See the list below for what each one means. Remember to click Save Settings when you finish.'], pic: 'img/pw_s3.webp',
+    w: ['除电机 KV 值外，其他参数尽可能少调。不要调 Input 的内容，不要进 Flash 烧录页面，否则容易造成故障或损坏。', 'Apart from motor KV, change as few parameters as possible. Do not adjust anything on the Input page or open the Flash page. Doing so can easily cause faults or damage.'] },
+  { t: ['要拖刹的话', 'If you want drag brake'], p: ['需要停机刹车（拖刹）功能，才做这一步。', 'Only do this if you want brake on stop (drag brake).'],
+    l: [['在 Input 页面最下方，关闭「Car / Basher type braking double tap to reverse, overides user settings」，保存设置。', 'At the bottom of the Input page, turn off “Car / Basher type braking double tap to reverse, overides user settings” and save.'], ['在 Settings 页面左侧，勾选 Complementary PWM 和 Brake On Stop。', 'On the left of the Settings page, tick Complementary PWM and Brake On Stop.'], ['适当调节右侧滑块 Stopped Brake Level，然后保存设置。', 'Adjust the Stopped Brake Level slider on the right as needed, then save.']],
+    w: ['Input 页面只改这一项，其他内容不要动。', 'This is the only thing to change on the Input page. Leave the rest alone.'] }
+];
+const ON = ['开', 'On'], OFF = ['关', 'Off'], NA = ['没用', 'Not used'];
+const SET = [
+  ['反转', 'Reverse Rotation', ON], ['进角', 'Timing Advance', '15'], ['互补 PWM', 'Complementary PWM', OFF], ['电机 KV 值', 'Motor KV', '5980'],
+  ['可变 PWM', 'Variable PWM', ON], ['电机极数', 'Motor Poles', '14'], ['双向旋转', 'Bi-directional (fwd/rv)', ON], ['启动动力', 'Startup Power', '150'],
+  ['堵转保护', 'Stuck Rotor Protection', ON], ['PWM 频率', 'PWM frequency', '24'], ['停机刹车', 'Brake On Stop', OFF], ['音量', 'Beep Volume', '11'],
+  ['失速保护', 'Stall Protection', ON], ['停机刹车力度', 'Stopped Brake Level', '10'], ['正弦启动', 'Sinusoidal Startup', ON], ['正弦启动范围', 'Sine Startup Range', '15'],
+  ['30 毫秒遥测', '30 ms Telemetry', OFF], ['正弦模式动力', 'Sine Mode Power', '6'], ['有感', 'Use Hall Sensors', NA], ['运行刹车力度', 'Running Brake Level', '10']
+];
+const INP = [
+  ['低阈值', 'Low Threshold', '758'], ['高阈值', 'High Threshold', '2260'], ['中位', 'Servo Neutral', '1502'], ['死区', 'Servo Dead Band', '10'],
+  ['低电压切断保护', 'Low Voltage Cut Off', '320'], ['温度限制保护', 'Temperature Limit Celsius', NA], ['电流限制保护', 'Current Limit Amps', NA], ['车辆带刹车模式', 'Car / Basher type braking', ON]
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem('zoom24') || '{}'); } catch (e) {}
+    this.state = { i: [0, 1, 2].includes(s.i) ? s.i : 0, lang: s.lang === 'en' ? 'en' : 'zh', d: 0, u: 0, n: 0, g: 0, f: 0 };
+  }
+  speak(lang) {
+    this.setState({ lang });
+    try { localStorage.setItem('zoom24', JSON.stringify({ i: this.state.i, lang })); } catch (e) {}
+  }
+  renderVals() {
+    const { i, lang, d, u, n, g, f } = this.state, z = lang === 'zh', L = (x) => (z ? x[0] : x[1]);
+    const NV = '#160b36';
+    const nav = (len, cur, key) => Array.from({ length: len }, (_, k) => ({ n: k + 1, label: z ? '第 ' + (k + 1) + ' 步' : 'Step ' + (k + 1), on: k === cur ? 'true' : 'false', bg: k === cur ? NV : 'transparent', fg: k === cur ? '#ffffff' : NV, pick: () => this.setState({ [key]: k, f: 1 - this.state.f }) }));
+    const tab = (names, cur, key, c) => names.map((x, k) => ({ name: L(x), on: k === cur ? 'true' : 'false', bg: k === cur ? c : 'transparent', fg: k === cur ? NV : '#ffffff', pick: () => this.setState({ [key]: k }) }));
+    const step = (s) => ({ t: L(s.t), p: L(s.p), l: (s.l || []).map((x, k) => ({ n: k + 1, t: L(x) })), w: s.w ? L(s.w) : '', pic: s.pic || '', chain: s.chain ? s.chain.map((c, k) => ({ src: c[0], t: z ? c[1] : c[2], d: k * 0.12 + 's' })) : null });
+    const move = (key, len, by) => () => this.setState({ [key]: Math.min(len - 1, Math.max(0, this.state[key] + by)), f: 1 - this.state.f });
+    return {
+      look: 'c' + i + ' ' + lang, toZh: () => this.speak('zh'), toEn: () => this.speak('en'), ab: 'a', tab: f ? 'b' : 'a',
+      kit: KIT.map((k, j) => ({ src: k[0], name: z ? k[1] : k[2], d: j * 0.1 + 's' })),
+      tabs: tab([['电机', 'Motor'], ['电调', 'ESC']], d, 'd', '#8fd8f7'),
+      draw: ['img/pw_d1.webp', 'img/pw_d2.webp'][d], drawAlt: d ? (z ? '电调尺寸图' : 'ESC drawing') : (z ? '电机尺寸图' : 'Motor drawing'),
+      dims: DIMS[d].map((r) => ({ k: z ? r[0] : r[1], v: r[2] })),
+      useNav: nav(5, u, 'u'), use: step(USE[u]), useBack: move('u', 5, -1), useNext: move('u', 5, 1),
+      tuneNav: nav(6, n, 'n'), tune: step(TUNE[n]), tuneBack: move('n', 6, -1), tuneNext: move('n', 6, 1),
+      pages: tab([['Settings', 'Settings'], ['Input', 'Input']], g, 'g', '#d2e63c'),
+      pageNote: g ? (z ? 'Input 页面仅供对照，不要改，拖刹那一项除外。右边是手册截图里的数值。' : 'The Input page is for reference only. Do not change it, except the one item for drag brake. Values on the right are those shown in the manual’s screenshot.') : (z ? '右边是手册截图里的数值，仅供参考，以你电调读出来的为准。' : 'Values on the right are those shown in the manual’s screenshot. Go by what your own ESC reads out.'),
+      params: (g ? INP : SET).map((r) => ({ a: z ? r[0] : r[1], b: z ? r[1] : '', v: Array.isArray(r[2]) ? L(r[2]) : r[2] }))
+    };
+  }
+}
+mount(Component);
+</script>
+</body>
+</html>

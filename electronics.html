@@ -93,7 +93,10 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 <button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border: 2px solid #160b36; background: {{ c.bg }}; color: {{ c.fg }}; font-weight: 700"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{ c.fg }}; background: {{ c.dot }}"></span>{{ c.name }}</button>
 </sc-for>
 </div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
 <a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; color: #ffffff; font-weight: 800; font-size: 18px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<sc-if value="{{ it.man }}" hint-placeholder-val="{{ false }}"><a href="power.html" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border: 2px solid #160b36; color: #160b36; font-weight: 800; font-size: 18px"><span class="c">使用手册</span><span class="e" lang="en">User manual</span></a></sc-if>
+</div>
 </div>
 <div style="flex: 1.6 1 min(100%, 460px); min-width: 0; position: relative; aspect-ratio: 1.45">
 <sc-for list="{{ it.trio }}" as="p" hint-placeholder-count="3">
@@ -127,7 +130,7 @@ const ITEMS = [
     rows: [['档位', 'Settings', '5 档', '5'], ['附带', 'Included', '连接线', 'Cable']],
     src: ['img/gyro_r.webp', 'img/gyro_k.webp', 'img/gyro_p.webp'] },
   { zh: '外转子套装', en: 'Outrunner set', g: '#8fd8f7', w: 64, tz: '电机和电调配成一套。', te: 'Motor and ESC in one matched set.',
-    rows: [['组成', 'In the set', '外转子电机、电调', 'Outrunner motor, ESC'], ['电机标注', 'Motor', '6000KV', '6000KV']],
+    rows: [['电机', 'Motor', '6000KV，直径 15.2 mm，轴径 2.0 mm', '6000KV, 15.2 mm can, 2.0 mm shaft'], ['电调', 'ESC', 'AM32 固件，22.5 × 16.9 × 8.7 mm', 'AM32 firmware, 22.5 × 16.9 × 8.7 mm'], ['电池', 'Battery', '2S，PH2.0 接口', '2S, PH2.0 connector']], man: true,
     src: ['img/motor_r.webp', 'img/motor_k.webp', 'img/motor_p.webp'] }
 ];
 class Component extends DCLogic {
@@ -159,7 +162,7 @@ class Component extends DCLogic {
       look: 'c' + i + ' ' + lang, toZh: () => this.put({ lang: 'zh' }), toEn: () => this.put({ lang: 'en' }),
       kitMove: 'translate(' + pan(f[4], f[6]) + '%,' + pan(f[5], f[6]) + '%) scale(' + f[6] + ')',
       kits: kit.map((q, j) => ({ name: z ? q[0] : q[1], note: z ? q[2] : q[3], on: j === k ? 'true' : 'false', line: j === k ? '#ffffff' : 'rgba(255,255,255,.35)', pick: () => this.setState({ k: j }) })),
-      items: ITEMS.map((it) => ({ g: it.g, name: z ? it.zh : it.en, text: z ? it.tz : it.te, colorLabel: (z ? it.zh + '颜色' : it.en + ' color'),
+      items: ITEMS.map((it) => ({ g: it.g, man: !!it.man, name: z ? it.zh : it.en, text: z ? it.tz : it.te, colorLabel: (z ? it.zh + '颜色' : it.en + ' color'),
         rows: it.rows.map((r) => ({ k: z ? r[0] : r[1], v: z ? r[2] : r[3] })),
         trio: it.src.map((src, j) => {
           const main = j === i, s = side[(j - i + 3) % 3 - 1];
