@@ -101,9 +101,6 @@ body{background:#160b36}
 <h2 class="h nm" aria-live="polite" style="margin: 0; padding: 44px clamp(20px, 4.4vw, 64px) 0; font-size: {{ nameSize }}; line-height: 1; letter-spacing: -0.035em; white-space: nowrap">{{ name }}</h2>
 </div>
 <div class="box {{ ab }}" style="position: absolute; inset: 0">
-<sc-for list="{{ bits }}" as="b" hint-placeholder-count="8">
-<img class="out" src="{{ b.src }}" alt="" aria-hidden="true" style="position: absolute; left: {{ b.l }}%; top: {{ b.t }}%; width: {{ b.w }}%; height: auto; transform: rotate({{ b.a }}deg); --x: {{ b.x }}vw; --y: {{ b.y }}vw; --r: {{ b.r }}deg; animation-delay: {{ b.d }}ms">
-</sc-for>
 <sc-for list="{{ trio }}" as="p" hint-placeholder-count="3">
 <button type="button" class="pc" aria-label="{{ p.label }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="position: absolute; left: {{ p.l }}%; top: {{ p.t }}%; width: {{ p.w }}%; z-index: {{ p.z }}; transform: translate(-50%, -50%); padding: 0; border: 0; background: none">
 <img class="out" src="{{ p.src }}" alt="" style="display: block; width: 100%; height: auto; pointer-events: none; --x: 0vw; --y: 6vw; --r: {{ p.r }}deg; animation-delay: {{ p.d }}ms">
@@ -174,8 +171,6 @@ const ITEMS = [
     hz: '成套车壳柱', he: 'Complete post set', tz: '车架不含车壳柱，装车壳时另配。', te: 'The chassis does not include body posts, so add these when you fit a shell.',
     src: ['img/post_r.webp', 'img/post_k.webp', 'img/post_p.webp'] }
 ];
-const BIT = ['img/part32.webp', 'img/part14.webp', 'img/part79.webp', 'img/part28.webp', 'img/part33.webp', 'img/part47.webp', 'img/part71.webp', 'img/part31.webp'];
-const SPOT = [[31, 30, 7], [70, 20, 5], [76, 76, 6], [36, 66, 5], [88, 34, 7], [29, 38, 6], [69, 71, 5], [47, 22, 7]];
 class Component extends DCLogic {
   constructor(props) {
     super(props);
@@ -213,7 +208,6 @@ class Component extends DCLogic {
         return { src, l: main ? 58 : s.l, t: main ? 50 : s.t, w: main ? it.w : it.side, z: main ? 2 : 1, r: main ? -10 : 20, d: main ? 60 : 240 + k * 60,
           on: main ? 'true' : 'false', label: nm(p) + ' ' + names[k], pick: () => this.put({ i: k }) };
       }),
-      bits: BIT.map((src, k) => { const [l, t, w] = SPOT[(k + p) % 8]; return { src, l, t, w, a: (k * 47 + p * 31) % 70 - 35, x: ((58 - l) * .9).toFixed(1), y: ((50 - t) * .55).toFixed(1), r: k % 2 ? 160 : -160, d: 160 + k * 55 }; }),
       colors: names.map((name, k) => ({ name, on: k === i ? 'true' : 'false', bg: k === i ? '#160b36' : 'transparent', fg: k === i ? '#ffffff' : '#160b36', dot: ['#d3222a', '#17171a', '#7a2bc4'][k], pick: () => this.put({ i: k }) })),
       thumbs: ITEMS.map((q, k) => ({ src: q.src[i], label: nm(k), on: k === p ? 'true' : 'false', line: k === p ? '#160b36' : 'transparent', pick: () => this.go(k) })),
       prev: () => this.go(p - 1), next: () => this.go(p + 1), prevLabel: nm(p - 1), nextLabel: nm(p + 1),
