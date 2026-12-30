@@ -14,14 +14,15 @@
 @property --d1{syntax:'<color>';inherits:true;initial-value:#ff3b3d}
 @property --d2{syntax:'<color>';inherits:true;initial-value:#c9242a}
 @property --d3{syntax:'<color>';inherits:true;initial-value:#4a1012}
-body{margin:0;background:#0d0a0b}
+@property --gr{syntax:'<color>';inherits:true;initial-value:#d2e63c}
+body{margin:0;background:#160b36}
 a{color:#fff;text-decoration:none}a:hover{color:#ffb9b5}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
-.z{transition:--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
-.c0{--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
-.c1{--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
-.c2{--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
+.z{transition:--gr .8s ease,--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
+.c0{--gr:#d2e63c;--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
+.c1{--gr:#ff9436;--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
+.c2{--gr:#8fd8f7;--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
 .h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
 .zh .e,.en .c{display:none}
 .zh .lz,.en .le{background:#fff;color:#141112}
@@ -42,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 <body>
 <template id="tpl">
 <div class="z {{ look }}" style="font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 17px; line-height: 1.6; color: #ffffff; background: #160b36; overflow: hidden">
-<section id="top" style="background: radial-gradient(ellipse 60% 70% at 78% 0%, var(--g) 0%, transparent 74%), #0d0a0b">
+<section id="top" style="position: relative; background: repeating-conic-gradient(from 0deg at 62% 0%, rgba(255,255,255,.05) 0deg 4deg, transparent 4deg 12deg), radial-gradient(ellipse 52% 80% at 62% 0%, #d63a4a 0%, #5a1fa8 46%, transparent 84%), linear-gradient(180deg, #2a1470, #160b36)">
 <header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
 <a href="./" aria-label="Drift Queen 首页 Home" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
 <nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">

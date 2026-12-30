@@ -14,41 +14,44 @@
 @property --d1{syntax:'<color>';inherits:true;initial-value:#ff3b3d}
 @property --d2{syntax:'<color>';inherits:true;initial-value:#c9242a}
 @property --d3{syntax:'<color>';inherits:true;initial-value:#4a1012}
-body{margin:0;background:#0d0a0b}
+@property --gr{syntax:'<color>';inherits:true;initial-value:#d2e63c}
+body{margin:0;background:#160b36}
 a{color:#fff;text-decoration:none}a:hover{color:#ffb9b5}
 a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
-.z{transition:--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
-.c0{--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
-.c1{--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
-.c2{--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
+.z{transition:--gr .8s ease,--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
+.c0{--gr:#d2e63c;--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
+.c1{--gr:#ff9436;--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
+.c2{--gr:#8fd8f7;--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
 .h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
 .zh .e,.en .c{display:none}
 .zh .lz,.en .le{background:#fff;color:#141112}
 .nv a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}
-.car{pointer-events:none;opacity:0;transform:translateY(14px) scale(.965);filter:brightness(.15);transition:opacity .4s ease,filter .4s ease,transform 0s .5s}
-.car.on{opacity:1;transform:none;filter:none;transition:opacity 1.5s ease .55s,filter 1.9s ease .7s,transform 1.9s cubic-bezier(.16,.9,.3,1) .55s}
-.art{position:absolute;right:.5%;bottom:28px;width:64%}
+@keyframes paint{from{clip-path:polygon(-30% -5%,-10% -5%,-30% 105%,-30% 105%)}to{clip-path:polygon(-30% -5%,135% -5%,115% 105%,-30% 105%)}}
+.car{position:absolute;inset:0;width:100%;height:auto;opacity:0;pointer-events:none}
+.car.pv{opacity:1;z-index:1}.car.on{opacity:1;z-index:2}.car.w{animation:paint .85s cubic-bezier(.45,0,.2,1)}
+.art{position:absolute;z-index:3;right:1%;bottom:56px;width:63%}
+.st a{color:#fff}.st a:hover{color:#d8ee4a}.st a.ol,.st a.ol:hover{color:#160b36}
 .pan{flex:1 1 300px;transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}.pan.on{flex-grow:1.7}
-@media(max-width:860px){.art{position:relative;right:auto;bottom:auto;width:104%;margin:8px -2% 24px}.art2{margin-top:calc(-66.67% - 24px)}.hero{min-height:0!important}}
+@media(max-width:860px){.art{position:relative;right:auto;bottom:auto;width:104%;margin:4px -2% 24px}.hero{min-height:0!important}}
 @media(max-width:700px){
 .hd{padding-top:14px!important;justify-content:space-between}.hd img{width:100px!important}
 .nv{order:3;width:100%;justify-content:space-between;gap:0!important}
-.tx{padding-top:0!important}.pk{order:-1;margin:0 0 32px!important}.pk>div{max-width:none!important}
+.tx{padding-top:0!important}.pk{order:-1;margin:0 0 28px!important}
 .sec{padding-top:72px!important;padding-bottom:72px!important}
 .sw{display:flex!important;gap:16px!important;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
 .sw h3{font-size:23px!important}.sw>div{flex:0 0 78%;min-width:0;scroll-snap-align:center}
+.ftc{width:44vw!important}.ft{padding-top:72px!important}
 .pan{height:270px!important;flex-basis:100%!important}.pi{width:330px!important;margin-left:-150px!important;bottom:16px!important}
 }
-@media(prefers-reduced-motion:reduce){.z,.car,.car.on,.pan,
+@media(prefers-reduced-motion:reduce){.z,.pan{transition:none!important}.car.w{animation:none!important}}
 </style>
 </head>
 <body>
 <template id="tpl">
-<div class="z {{ look }}" style="font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #ffffff; background: #0d0a0b; font-size: 17px; line-height: 1.7; overflow: hidden">
+<div class="z {{ look }}" style="font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #ffffff; background: #160b36; font-size: 17px; line-height: 1.7; overflow: hidden">
 
-<section id="top" class="hero" style="position: relative; overflow: hidden; min-height: 900px; background: radial-gradient(ellipse 78% 100% at 68% 56%, var(--g) 0%, transparent 78%), radial-gradient(ellipse 50% 62% at 0% 104%, var(--g) 0%, transparent 76%), #0d0a0b">
-<header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
+<header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 20px clamp(20px, 4.4vw, 64px); background: #160b36">
 <a href="./" aria-label="Drift Queen 首页 Home" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
 <nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
 <a href="./"><span class="c">首页</span><span class="e" lang="en">Home</span></a>
@@ -61,116 +64,107 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 <button type="button" class="le" onClick="{{ toEn }}" style="height: 44px; padding: 0 16px; border: 0">English</button>
 </div>
 </header>
-
-<h1 class="h" style="position: relative; z-index: 2; pointer-events: none; margin: 14px 0 0; padding: 0 clamp(20px, 4.4vw, 64px); font-size: clamp(60px, 20.4vw, 330px); line-height: 0.92; letter-spacing: -0.035em; white-space: nowrap">ZOOM24</h1>
-
+<section id="top" class="hero st" style="position: relative; overflow: hidden; min-height: 816px; color: #160b36; background: var(--gr)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 66% 56%, rgba(255,255,255,.2) 0deg 5deg, transparent 5deg 15deg)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(22,11,54,.13) 24%, transparent 26%) 0 0 / 14px 14px; -webkit-mask-image: linear-gradient(115deg, transparent 46%, #000); mask-image: linear-gradient(115deg, transparent 46%, #000)"></div>
+<h1 class="h" style="position: relative; z-index: 2; pointer-events: none; margin: 34px 0 0; padding: 0 clamp(20px, 4.4vw, 64px); font-size: clamp(60px, 20.4vw, 330px); line-height: 0.92; letter-spacing: -0.035em; white-space: nowrap">ZOOM24</h1>
 <div class="art">
-<div style="position: relative; aspect-ratio: 1.56">
-<button type="button" aria-label="{{ nextLabel }}" onClick="{{ next }}" style="position: absolute; left: 17%; top: -2%; width: 66%; aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: linear-gradient(175deg, var(--d1) 0%, var(--d2) 52%, var(--d3) 100%)"></button>
+<button type="button" aria-label="{{ nextLabel }}" onClick="{{ next }}" style="display: block; position: relative; width: 100%; aspect-ratio: 1680 / 1049; padding: 0; border: 0; background: none">
+<img class="car {{ on0 }}" src="img/red.webp" alt="红色 Zoom24 车架">
+<img class="car {{ on1 }}" src="img/ck.webp" alt="黑色 Zoom24 车架">
+<img class="car {{ on2 }}" src="img/cp.webp" alt="紫色 Zoom24 车架">
+</button>
 </div>
-</div>
-<div class="art art2" style="z-index: 3; pointer-events: none">
-<div style="position: relative; aspect-ratio: 1.56">
-<img class="car {{ on0 }}" src="img/red.webp" alt="红色 Zoom24 车架" style="position: absolute; left: 0; top: 0; width: 100%; height: auto">
-<img class="car {{ on1 }}" src="img/black.webp" alt="黑色 Zoom24 车架" style="position: absolute; left: 0; top: 4%; width: 100%; height: auto">
-<img class="car {{ on2 }}" src="img/purple.webp" alt="紫色 Zoom24 车架" style="position: absolute; left: 1%; top: -4%; width: 98%; height: auto">
-</div>
-</div>
-
-<div class="tx" style="position: relative; z-index: 4; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: min(100%, 470px); padding: 40px 20px 48px clamp(20px, 4.4vw, 64px)">
+<div class="tx" style="position: relative; z-index: 4; box-sizing: border-box; display: flex; flex-direction: column; align-items: flex-start; width: min(100%, 500px); padding: 34px 20px 56px clamp(20px, 4.4vw, 64px)">
 <p class="h" style="margin: 0; font-size: 30px; line-height: 1.25"><span class="c">1/24 后驱漂移车架</span><span class="e" lang="en">1/24 RWD drift chassis</span></p>
-<p style="margin: 12px 0 0; color: #f0e8e8"><span class="c">铝合金、锻碳与金属结构，原创设计。Designed by driftqueen.</span><span class="e" lang="en">Aluminum alloy, forged carbon and metal. An original design by driftqueen.</span></p>
-<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px">
-<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #ffffff; color: #141112; font-weight: 700; font-size: 17px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
-<a href="manual.html" style="display: inline-flex; align-items: center; height: 50px; padding: 0 26px; border: 2px solid #ffffff; font-weight: 700; font-size: 17px"><span class="c">组装说明书</span><span class="e" lang="en">Assembly manual</span></a>
-</div>
-<div class="pk" style="width: 100%; margin-top: 56px">
-<div role="group" aria-label="颜色 Color" style="display: flex; gap: 10px; max-width: 330px">
+<p style="margin: 12px 0 0; font-weight: 500"><span class="c">铝合金、锻碳与金属结构，原创设计。</span><span class="e" lang="en">Aluminum alloy, forged carbon and metal. An original design.</span></p>
+<div class="pk" role="group" aria-label="颜色 Color" style="display: flex; flex-wrap: wrap; gap: 8px; margin: 36px 0 0">
 <sc-for list="{{ cars }}" as="c" hint-placeholder-count="3">
-<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="flex: 1; min-height: 52px; padding: 10px 0 0; border: 0; border-top: 4px solid {{ c.line }}; background: none; text-align: left; font-weight: 700; font-size: 17px"><span class="c">{{ c.zh }}</span><span class="e" lang="en">{{ c.en }}</span></button>
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 8px; height: 50px; padding: 0 18px 0 13px; border: 2px solid #160b36; background: {{ c.bg }}; color: {{ c.fg }}; font-weight: 700"><span style="width: 20px; height: 20px; border-radius: 50%; border: 2px solid {{ c.fg }}; background: {{ c.dot }}"></span><span class="c">{{ c.zh }}</span><span class="e" lang="en">{{ c.en }}</span></button>
 </sc-for>
 </div>
-<p style="margin: 6px 0 0; font-size: 15px; color: #f0e8e8"><span class="c">点颜色或点圆盘，换灯光和车架</span><span class="e" lang="en">Tap a color or the disc to switch</span></p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px">
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<a href="manual.html" class="ol" style="display: inline-flex; align-items: center; height: 52px; padding: 0 26px; border: 2px solid #160b36; font-weight: 800; font-size: 18px"><span class="c">组装说明书</span><span class="e" lang="en">Assembly manual</span></a>
 </div>
 </div>
 </section>
 
-<section id="details" class="sec" style="padding: 120px clamp(20px, 4.4vw, 64px) 128px; background: #0d0a0b">
+<section id="details" class="sec" style="padding: 120px clamp(20px, 4.4vw, 64px) 128px; background: #160b36">
 <h2 class="h" style="margin: 0 0 64px; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">每个角度都能调</span><span class="e" lang="en">Tune every angle</span></h2>
 <div class="sw" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 56px 44px">
 <div>
-<img loading="lazy" src="img/front.webp" alt="车头转向与避震特写" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%">
+<img loading="lazy" src="img/front.webp" alt="车头转向与避震特写" style="display: block; width: 100%; box-sizing: border-box; aspect-ratio: 1; object-fit: cover; border: 10px solid #ffffff; border-radius: 26px; rotate: -3deg">
 <h3 class="h" style="margin: 30px 0 6px; font-size: 28px; line-height: 1.25"><span class="c">阿克曼和 Caster 快调</span><span class="e" lang="en">Quick Ackermann and caster</span></h3>
-<p style="margin: 0; color: #ddd3d3"><span class="c">车头侧面有刻度，改阿克曼变化率和后倾角时有参照。</span><span class="e" lang="en">Side markings give you a reference when changing Ackermann rate and caster.</span></p>
+<p style="margin: 0; color: #e4dcff"><span class="c">车头侧面有刻度，改阿克曼变化率和后倾角时有参照。</span><span class="e" lang="en">Side markings give you a reference when changing Ackermann rate and caster.</span></p>
 </div>
 <div>
-<img loading="lazy" src="img/shock.webp" alt="金属避震特写" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%">
+<img loading="lazy" src="img/shock.webp" alt="金属避震特写" style="display: block; width: 100%; box-sizing: border-box; aspect-ratio: 1; object-fit: cover; border: 10px solid #ffffff; border-radius: 26px; rotate: 2deg">
 <h3 class="h" style="margin: 30px 0 6px; font-size: 28px; line-height: 1.25"><span class="c">金属多段可调避震</span><span class="e" lang="en">Multi-stage metal shocks</span></h3>
-<p style="margin: 0; color: #ddd3d3"><span class="c">全车四支，安装角度也有多种选择。</span><span class="e" lang="en">Four of them, with several mounting angles to choose from.</span></p>
+<p style="margin: 0; color: #e4dcff"><span class="c">全车四支，安装角度也有多种选择。</span><span class="e" lang="en">Four of them, with several mounting angles to choose from.</span></p>
 </div>
 <div>
-<img loading="lazy" src="img/rear.webp" alt="后下臂与后扰流特写" style="display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 50%">
+<img loading="lazy" src="img/rear.webp" alt="后下臂与后扰流特写" style="display: block; width: 100%; box-sizing: border-box; aspect-ratio: 1; object-fit: cover; border: 10px solid #ffffff; border-radius: 26px; rotate: -2deg">
 <h3 class="h" style="margin: 30px 0 6px; font-size: 28px; line-height: 1.25"><span class="c">后 TOE 角快调</span><span class="e" lang="en">Quick rear toe</span></h3>
-<p style="margin: 0; color: #ddd3d3"><span class="c">金属可调后下臂，车尾配锻碳后扰流。</span><span class="e" lang="en">Adjustable metal lower arms, with a forged carbon rear diffuser.</span></p>
+<p style="margin: 0; color: #e4dcff"><span class="c">金属可调后下臂，车尾配锻碳后扰流。</span><span class="e" lang="en">Adjustable metal lower arms, with a forged carbon rear diffuser.</span></p>
 </div>
 </div>
 </section>
 
 <section id="colors" aria-label="三种颜色 Three colors" style="display: flex; flex-wrap: wrap">
-<button type="button" class="pan {{ on1 }}" onClick="{{ pick1 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #b9b7bd; color: #141112">
-<span class="h" style="position: absolute; left: 32px; top: 24px; font-size: 64px; line-height: 1.2"><span class="c">黑</span><span class="e" lang="en">Black</span></span>
-<img loading="lazy" src="img/black.webp" alt="黑色车架" style="position: absolute; left: 50%; bottom: 48px; width: 430px; margin-left: -215px; height: auto" class="pi">
-</button>
-<button type="button" class="pan {{ on0 }}" onClick="{{ pick0 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #c4242a; color: #ffffff">
+<button type="button" class="pan {{ on0 }}" onClick="{{ pick0 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #d2e63c; color: #160b36">
 <span class="h" style="position: absolute; left: 32px; top: 24px; font-size: 64px; line-height: 1.2"><span class="c">红</span><span class="e" lang="en">Red</span></span>
 <img loading="lazy" src="img/red.webp" alt="红色车架" style="position: absolute; left: 50%; bottom: 48px; width: 430px; margin-left: -215px; height: auto" class="pi">
 </button>
-<button type="button" class="pan {{ on2 }}" onClick="{{ pick2 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #5a2496; color: #ffffff">
+<button type="button" class="pan {{ on1 }}" onClick="{{ pick1 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #ff9436; color: #160b36">
+<span class="h" style="position: absolute; left: 32px; top: 24px; font-size: 64px; line-height: 1.2"><span class="c">黑</span><span class="e" lang="en">Black</span></span>
+<img loading="lazy" src="img/black.webp" alt="黑色车架" style="position: absolute; left: 50%; bottom: 48px; width: 430px; margin-left: -215px; height: auto" class="pi">
+</button>
+<button type="button" class="pan {{ on2 }}" onClick="{{ pick2 }}" style="position: relative; overflow: hidden; height: 480px; padding: 0; border: 0; text-align: left; background: #8fd8f7; color: #160b36">
 <span class="h" style="position: absolute; left: 32px; top: 24px; font-size: 64px; line-height: 1.2"><span class="c">紫</span><span class="e" lang="en">Purple</span></span>
 <img loading="lazy" src="img/purple.webp" alt="紫色车架" style="position: absolute; left: 50%; bottom: 40px; width: 430px; margin-left: -215px; height: auto" class="pi">
 </button>
 </section>
 
-<section class="sec" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 60% 90% at 74% 50%, var(--g) 0%, transparent 74%), #0d0a0b; padding: 96px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
+<section class="sec" style="position: relative; overflow: hidden; background: #c6b3ff; color: #160b36; padding: 96px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 56px">
 <div style="flex: 1 1 min(100%, 360px); min-width: 0">
 <h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">30 步<br>装好它</span><span class="e" lang="en">Built in<br>30 steps</span></h2>
-<p style="margin: 20px 0 28px; max-width: 420px"><span class="c">互动说明书把每一步的零件逐个弹出来，点一下就装上。88 种零件都能查到用在哪一步。</span><span class="e" lang="en">In the interactive manual each step pops its parts out one by one, and a tap puts them together. Look up any of the 88 parts to see where it goes.</span></p>
-<a href="manual.html" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #ffffff; color: #141112; font-weight: 700"><span class="c">打开互动说明书</span><span class="e" lang="en">Open the manual</span></a>
+<p style="margin: 20px 0 28px; max-width: 420px; font-weight: 500"><span class="c">互动说明书把每一步的零件逐个弹出来，点一下就装上。88 种零件都能查到用在哪一步。</span><span class="e" lang="en">In the interactive manual each step pops its parts out one by one, and a tap puts them together. Look up any of the 88 parts to see where it goes.</span></p>
+<a href="manual.html" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #160b36; color: #ffffff; font-weight: 700"><span class="c">打开互动说明书</span><span class="e" lang="en">Open the manual</span></a>
 </div>
 <a href="manual.html" aria-label="打开互动说明书 Open the manual" style="flex: 1.4 1 min(100%, 460px); min-width: 0; display: block; background: #ffffff; padding: 28px; box-sizing: border-box"><img loading="lazy" src="img/r29.webp" alt="装配图：组装完成的车架" style="display: block; width: 100%; height: auto"></a>
 </section>
 
-<section id="posts" class="sec" style="background: #efeae0; color: #141112; padding: 96px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<section id="posts" class="sec" style="background: #efeae0; color: #160b36; padding: 96px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
 <div style="flex: 1 1 min(100%, 360px); min-width: 0">
 <h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">隐形<br>车壳柱</span><span class="e" lang="en">Hidden<br>body posts</span></h2>
 <p style="margin: 20px 0 28px; max-width: 420px; font-weight: 500"><span class="c">车架不含车壳柱，装车壳时另配。颜色和车架一样，有黑、红、紫。</span><span class="e" lang="en">The chassis does not include body posts, so add these when you fit a shell. They come in black, red and purple.</span></p>
-<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #141112; color: #ffffff; font-weight: 700"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #160b36; color: #ffffff; font-weight: 700"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
 </div>
 <div style="flex: 1.2 1 min(100%, 400px); min-width: 0"><img src="{{ post }}" alt="隐形车壳柱" style="display: block; width: min(560px, 100%); height: auto; margin: 0 auto"></div>
 </section>
 
-<section id="specs" class="sec" style="padding: 112px clamp(20px, 4.4vw, 64px) 120px; display: flex; flex-wrap: wrap; gap: 48px 80px; background: #0d0a0b">
+<section id="specs" class="sec" style="padding: 112px clamp(20px, 4.4vw, 64px) 120px; display: flex; flex-wrap: wrap; gap: 48px 80px; background: #160b36">
 <h2 class="h" style="flex: 1 1 min(100%, 320px); min-width: 0; margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">参数</span><span class="e" lang="en">Specs</span></h2>
 <dl style="flex: 1.7 1 min(100%, 480px); min-width: 0; margin: 0; font-size: 19px">
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">型号</span><span class="e" lang="en">Model</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">ZOOM24</span><span class="e" lang="en">ZOOM24</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">类型</span><span class="e" lang="en">Type</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">1/24 后驱漂移车架</span><span class="e" lang="en">1/24 RWD drift chassis</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">材质</span><span class="e" lang="en">Material</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">铝合金、锻碳、金属</span><span class="e" lang="en">Aluminum alloy, forged carbon, metal</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">齿轮</span><span class="e" lang="en">Gears</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">64P，48T / 45T / 15T</span><span class="e" lang="en">64P, 48T / 45T / 15T</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">避震</span><span class="e" lang="en">Shocks</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">多段可调</span><span class="e" lang="en">Multi-stage adjustable</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">电池</span><span class="e" lang="en">Battery</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">支持多种规格</span><span class="e" lang="en">Fits multiple sizes</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">颜色</span><span class="e" lang="en">Colors</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">黑、红、紫</span><span class="e" lang="en">Black, red, purple</span></dd></div>
-<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #5b4d4e"><dt style="flex: 0 0 116px; color: #cfc4c4"><span class="c">不包含</span><span class="e" lang="en">Not included</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">舵机、车壳柱</span><span class="e" lang="en">Servo, body posts</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">型号</span><span class="e" lang="en">Model</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">ZOOM24</span><span class="e" lang="en">ZOOM24</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">类型</span><span class="e" lang="en">Type</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">1/24 后驱漂移车架</span><span class="e" lang="en">1/24 RWD drift chassis</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">材质</span><span class="e" lang="en">Material</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">铝合金、锻碳、金属</span><span class="e" lang="en">Aluminum alloy, forged carbon, metal</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">齿轮</span><span class="e" lang="en">Gears</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">64P，48T / 45T / 15T</span><span class="e" lang="en">64P, 48T / 45T / 15T</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">避震</span><span class="e" lang="en">Shocks</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">多段可调</span><span class="e" lang="en">Multi-stage adjustable</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">电池</span><span class="e" lang="en">Battery</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">支持多种规格</span><span class="e" lang="en">Fits multiple sizes</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">颜色</span><span class="e" lang="en">Colors</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">黑、红、紫</span><span class="e" lang="en">Black, red, purple</span></dd></div>
+<div style="display: flex; gap: 24px; padding: 17px 0; border-top: 1px solid #4a3a86"><dt style="flex: 0 0 116px; color: #cbbdf5"><span class="c">不包含</span><span class="e" lang="en">Not included</span></dt><dd style="margin: 0; min-width: 0; font-weight: 700"><span class="c">舵机、车壳柱</span><span class="e" lang="en">Servo, body posts</span></dd></div>
 </dl>
 </section>
 
-<footer id="contact" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 70% 110% at 88% 100%, var(--g) 0%, transparent 74%), #0d0a0b; padding: 104px clamp(20px, 4.4vw, 64px) 36px">
-<div aria-hidden="true" style="position: absolute; right: -6%; bottom: 0; width: min(560px, 56vw); aspect-ratio: 1; transform: translateY(46%); border-radius: 50%; background: linear-gradient(175deg, var(--d1) 0%, var(--d2) 52%, var(--d3) 100%)"></div>
+<footer id="contact" class="ft" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 90% at 82% 90%, #ff6a2b 0%, #d63a4a 34%, #5a1fa8 74%, transparent 100%), #1f0f55; padding: 104px clamp(20px, 4.4vw, 64px) 36px">
+<img class="ftc" src="img/s13.webp" alt="" aria-hidden="true" style="position: absolute; right: 4%; bottom: 40px; width: 32vw; height: auto; transform: rotate(-5deg)">
 <div style="position: relative">
-<p style="margin: 0; font-size: 20px; font-weight: 600">Designed by</p>
-<p class="h" style="margin: 0 0 24px; font-size: clamp(42px, 8.6vw, 124px); line-height: 1.1; letter-spacing: -0.03em">driftqueen</p>
-<p style="margin: 0 0 24px; max-width: 460px; color: #f0e8e8"><span class="c">淘宝店铺「蚊车宅急送」。车架以散件发货，组装后不退换，也可以选预组装版本。</span><span class="e" lang="en">Sold on Taobao by 蚊车宅急送. It ships as a kit and can't be returned once assembled. A pre-assembled version is also available.</span></p>
-<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 54px; padding: 0 30px; background: #ffffff; color: #141112; font-weight: 700"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
-<p style="margin: 88px 0 0; font-size: 15px; color: #f0e8e8">© 2026 Drift Queen</p>
+<img src="img/dq.webp" alt="Drift Queen" style="display: block; width: min(430px, 76vw); height: auto">
+<p style="margin: 28px 0 24px; max-width: 420px; font-weight: 500"><span class="c">淘宝店铺「蚊车宅急送」。车架以散件发货，组装后不退换，也可以选预组装版本。</span><span class="e" lang="en">Sold on Taobao by 蚊车宅急送. It ships as a kit and can’t be returned once assembled. A pre-assembled version is also available.</span></p>
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 58px; padding: 0 36px; background: #d8ee4a; color: #160b36; font-weight: 800; font-size: 19px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<p style="margin: 96px 0 0; font-size: 15px">© 2026 Drift Queen</p>
 </div>
 </footer>
 </div>
@@ -184,26 +178,27 @@ class Component extends DCLogic {
     super(props);
     let s = {};
     try { s = JSON.parse(localStorage.getItem('zoom24') || '{}'); } catch (e) {}
-    this.state = { i: [0, 1, 2].includes(s.i) ? s.i : 0, lang: s.lang === 'en' ? 'en' : 'zh' };
+    this.state = { pv: -1, i: [0, 1, 2].includes(s.i) ? s.i : 0, lang: s.lang === 'en' ? 'en' : 'zh' };
   }
-  put(p) {
-    this.setState(p);
+  put(p, pv) {
+    this.setState(pv === undefined ? p : { ...p, pv });
     try { localStorage.setItem('zoom24', JSON.stringify({ i: this.state.i, lang: this.state.lang, ...p })); } catch (e) {}
   }
   renderVals() {
-    const { i, lang } = this.state;
+    const { i, lang, pv } = this.state;
     const zh = ['红', '黑', '紫'], en = ['Red', 'Black', 'Purple'];
-    const on = (n) => (n === i ? 'on' : '');
+    const on = (n) => (n === i ? (pv < 0 ? 'on' : 'on w') : n === pv ? 'pv' : '');
+    const pick = (n) => () => n !== i && this.put({ i: n }, i);
     const n = (i + 1) % 3, z = lang === 'zh';
     return {
       post: ['img/post_r.webp', 'img/post_k.webp', 'img/post_p.webp'][i],
       look: 'c' + i + ' ' + lang,
       on0: on(0), on1: on(1), on2: on(2),
-      pick0: () => this.put({ i: 0 }), pick1: () => this.put({ i: 1 }), pick2: () => this.put({ i: 2 }),
-      next: () => this.put({ i: n }),
+      pick0: pick(0), pick1: pick(1), pick2: pick(2),
+      next: pick(n),
       nextLabel: lang === 'zh' ? '换成' + zh[n] + '色' : 'Switch to ' + en[n],
       toZh: () => this.put({ lang: 'zh' }), toEn: () => this.put({ lang: 'en' }),
-      cars: zh.map((z, k) => ({ zh: z, en: en[k], on: k === i ? 'true' : 'false', line: k === i ? '#ffffff' : 'rgba(255,255,255,.35)', pick: () => this.put({ i: k }) }))
+      cars: zh.map((z, k) => ({ zh: z, en: en[k], on: k === i ? 'true' : 'false', bg: k === i ? '#160b36' : 'transparent', fg: k === i ? '#ffffff' : '#160b36', dot: ['#d3222a', '#17171a', '#7a2bc4'][k], pick: pick(k) }))
     };
   }
 }
