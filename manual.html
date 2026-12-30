@@ -25,6 +25,7 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 .h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
 .zh .e,.en .c{display:none}
 .zh .lz,.en .le{background:#fff;color:#141112}
+.nv a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}
 @keyframes popa{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
 @keyframes popb{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
 @keyframes ina{from{opacity:0}}@keyframes inb{from{opacity:0}}
@@ -34,7 +35,7 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 .p,.ar{transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .25s ease .32s}
 .res{opacity:0}.res.on{opacity:1;animation:land .6s cubic-bezier(.3,.9,.4,1) .3s backwards}
 .pg{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}@media(max-width:700px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}
-.hd{padding-top:14px!important;justify-content:space-between;gap:4px 16px!important}.hd img{width:92px!important}.hd nav{gap:0 18px!important;font-size:15px!important}.hd button{padding:0 10px!important}.hd nav a:last-child{display:none}
+.hd{padding-top:14px!important;justify-content:space-between;gap:4px 16px!important}.hd img{width:92px!important}.nv{order:3;width:100%;justify-content:space-between;gap:0!important}
 .mn{gap:16px!important;padding-top:16px!important}.lc{display:contents!important}
 .t1{display:none}.nt{order:1;width:100%;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;min-height:104px}
 .nn{font-size:84px!important}.tt{margin:0!important;min-height:0!important;font-size:17px!important}
@@ -51,10 +52,11 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 <div class="z {{ look }}" style="min-height: 900px; font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #ffffff; font-size: 17px; line-height: 1.6; overflow: hidden; background: radial-gradient(ellipse 900px 700px at 30% 420px, var(--g) 0%, transparent 74%), #0d0a0b">
 <header class="hd" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
 <a href="./" aria-label="Drift Queen 首页 Home" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
-<nav aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
-<a href="./"><span class="c">回主页</span><span class="e" lang="en">Home</span></a>
-<a href="zoom24.html">Zoom24</a>
-<a href="#parts"><span class="c">零件表</span><span class="e" lang="en">Parts list</span></a>
+<nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
+<a href="./"><span class="c">首页</span><span class="e" lang="en">Home</span></a>
+<a href="zoom24.html" aria-current="page"><span class="c">车架结构</span><span class="e" lang="en">Chassis</span></a>
+<a href="electronics.html"><span class="c">电子设备</span><span class="e" lang="en">Electronics</span></a>
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np"><span class="c">购买</span><span class="e" lang="en">Buy</span></a>
 </nav>
 <div style="margin-left: auto; display: flex; border: 1px solid #ffffff; font-size: 15px; font-weight: 600">
 <button type="button" class="lz" onClick="{{ toZh }}" style="height: 44px; padding: 0 16px; border: 0">中文</button>

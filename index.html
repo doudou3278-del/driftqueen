@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Drift Queen</title>
-<meta name="description" content="1/24 漂移车架与配件">
+<meta name="description" content="1/24 漂移车架与电子设备">
 <link rel="icon" href="img/icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/index-i.woff2" crossorigin>
 <style>/* Saira, Noto Sans SC: SIL OFL 1.1 */@font-face{font-family:Saira;font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/index-n.woff2) format("woff2")}@font-face{font-family:Saira;font-style:italic;font-weight:900;font-stretch:125%;font-display:swap;src:url(assets/index-i.woff2) format("woff2")}@font-face{font-family:"Noto Sans SC";font-weight:400 900;font-display:swap;src:url(assets/index-z.woff2) format("woff2")}</style>
@@ -26,6 +26,7 @@ button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
 .h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
 .zh .e,.en .c{display:none}
 .zh .lz,.en .le{background:#fff;color:#141112}
+.nv a[aria-current]{box-shadow:inset 0 -3px 0 currentColor}
 body{background:#160b36}
 @keyframes slapa{0%{opacity:0;scale:1.9;rotate:-14deg}55%{opacity:1;scale:.95;rotate:2deg}100%{scale:1;rotate:0deg}}
 @keyframes slapb{0%{opacity:0;scale:1.9;rotate:-14deg}55%{opacity:1;scale:.95;rotate:2deg}100%{scale:1;rotate:0deg}}
@@ -49,7 +50,8 @@ body{background:#160b36}
 .c1{left:-6%!important;top:19%!important}.c2{left:62%!important;top:18%!important}.c3{left:-5%!important;top:80%!important}.c4{left:62%!important;top:79%!important}
 .st{min-height:0!important;display:flex;flex-direction:column}.box{position:relative!important;inset:auto!important;height:92vw!important}
 .cp{position:relative!important;left:auto!important;bottom:auto!important;width:auto!important;padding:0 20px;order:2}
-.pk{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;justify-content:center;order:3;padding:24px 12px 32px;gap:4px!important}
+.gt{position:relative!important;right:auto!important;bottom:auto!important;order:3;justify-content:center;padding:28px 20px 0}.gt button{flex:1}
+.pk{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;justify-content:center;order:3;padding:12px 12px 32px;gap:4px!important}
 .pk .th{width:50px!important;height:58px!important;padding:4px!important}.pk .th img{height:44px!important}.pk>button:not(.th){width:44px!important;height:44px!important}.ftc{width:44vw!important;opacity:.95}
 .ft{padding-top:72px!important}
 }
@@ -67,9 +69,9 @@ body{background:#160b36}
 <header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
 <a href="#top" aria-label="Drift Queen" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
 <nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
-<a href="#products"><span class="c">产品</span><span class="e" lang="en">Products</span></a>
-<a href="zoom24.html">Zoom24</a>
-<a href="manual.html"><span class="c">说明书</span><span class="e" lang="en">Manual</span></a>
+<a href="./" aria-current="page"><span class="c">首页</span><span class="e" lang="en">Home</span></a>
+<a href="zoom24.html"><span class="c">车架结构</span><span class="e" lang="en">Chassis</span></a>
+<a href="electronics.html"><span class="c">电子设备</span><span class="e" lang="en">Electronics</span></a>
 <a href="#contact"><span class="c">购买</span><span class="e" lang="en">Buy</span></a>
 </nav>
 <div style="margin-left: auto; display: flex; border: 1px solid #ffffff; font-size: 15px; font-weight: 600">
@@ -92,7 +94,7 @@ body{background:#160b36}
 <img class="drop" src="img/crown.webp" alt="" style="position: absolute; left: 45%; top: -33%; width: 17.5%; height: auto">
 </button>
 </h1>
-<p class="h" style="margin: 36px 0 0; font-size: clamp(26px, 3vw, 44px); line-height: 1.2"><span class="c">1/24 漂移车架与配件</span><span class="e" lang="en">1/24 drift chassis and parts</span></p>
+<p class="h" style="margin: 36px 0 0; font-size: clamp(26px, 3vw, 44px); line-height: 1.2"><span class="c">1/24 漂移车架与电子设备</span><span class="e" lang="en">1/24 drift chassis and electronics</span></p>
 <a href="#products" style="display: inline-flex; align-items: center; height: 58px; margin-top: 28px; padding: 0 36px; background: #d8ee4a; color: #160b36; font-weight: 800; font-size: 19px"><span class="c">看产品</span><span class="e" lang="en">See the products</span></a>
 </div>
 </section>
@@ -119,8 +121,14 @@ body{background:#160b36}
 </div>
 <div style="display: flex; flex-wrap: wrap; gap: 10px">
 <sc-if value="{{ isCar }}" hint-placeholder-val="{{ true }}"><a href="zoom24.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">进入 Zoom24</span><span class="e" lang="en">Go to Zoom24</span></a></sc-if>
-<sc-if value="{{ notCar }}" hint-placeholder-val="{{ false }}"><a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a></sc-if>
+<sc-if value="{{ isPost }}" hint-placeholder-val="{{ false }}"><a href="zoom24.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">看车架结构</span><span class="e" lang="en">See the chassis</span></a></sc-if>
+<sc-if value="{{ isElec }}" hint-placeholder-val="{{ false }}"><a href="electronics.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">看电子设备</span><span class="e" lang="en">See electronics</span></a></sc-if>
 </div>
+</div>
+<div class="gt" role="group" aria-label="分类 Category" style="position: absolute; z-index: 4; right: clamp(20px, 4.4vw, 64px); bottom: 144px; display: flex">
+<sc-for list="{{ groups }}" as="g" hint-placeholder-count="2">
+<button type="button" aria-pressed="{{ g.on }}" onClick="{{ g.pick }}" style="height: 46px; padding: 0 22px; border: 2px solid #160b36; background: {{ g.bg }}; color: {{ g.fg }}; font-weight: 800; font-size: 17px">{{ g.name }}</button>
+</sc-for>
 </div>
 <div class="pk" role="group" aria-label="选择产品 Choose a product" style="position: absolute; z-index: 4; right: clamp(20px, 4.4vw, 64px); bottom: 44px; display: flex; align-items: center; gap: 10px">
 <button type="button" aria-label="{{ prevLabel }}" onClick="{{ prev }}" style="flex: none; width: 48px; height: 48px; border: 2px solid #160b36; border-radius: 50%; background: none; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 11H3M9 4l-7 7 7 7"></path></svg></button>
@@ -130,15 +138,6 @@ body{background:#160b36}
 <button type="button" aria-label="{{ nextLabel }}" onClick="{{ next }}" style="flex: none; width: 48px; height: 48px; border: 2px solid #160b36; border-radius: 50%; background: none; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 11h17M13 4l7 7-7 7"></path></svg></button>
 </div>
 <div aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0"><sc-for list="{{ warm }}" as="w" hint-placeholder-count="6"><img src="{{ w.src }}" alt=""></sc-for></div>
-</section>
-
-<section style="background: #ffffff; color: #160b36; padding: 88px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
-<div style="flex: 1 1 min(100%, 360px); min-width: 0">
-<h2 class="h" style="margin: 0; font-size: clamp(42px, 6vw, 88px); line-height: 1.05"><span class="c">自己装，<br>一步步来</span><span class="e" lang="en">Build it<br>step by step</span></h2>
-<p style="margin: 20px 0 28px; max-width: 420px; font-weight: 500"><span class="c">Zoom24 的互动说明书共 30 步，零件一个个弹出来，点一下就装上。</span><span class="e" lang="en">The interactive Zoom24 manual has 30 steps. Parts pop out one by one, and a tap puts them together.</span></p>
-<a href="manual.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">打开说明书</span><span class="e" lang="en">Open the manual</span></a>
-</div>
-<a href="manual.html" aria-label="打开说明书 Open the manual" style="flex: 1.5 1 min(100%, 460px); min-width: 0; display: block"><img loading="lazy" src="img/r29.webp" alt="Zoom24 装配图" style="display: block; width: 100%; height: auto"></a>
 </section>
 
 <footer id="contact" class="ft" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 90% at 82% 90%, #ff6a2b 0%, #d63a4a 34%, #5a1fa8 74%, transparent 100%), #1f0f55; padding: 104px clamp(20px, 4.4vw, 64px) 36px">
@@ -161,18 +160,18 @@ const ITEMS = [
   { zh: 'ZOOM24', en: 'ZOOM24', fz: 20.4, fe: 20.4, g: '#d2e63c', w: 58, side: 21,
     hz: '1/24 后驱漂移车架', he: '1/24 RWD drift chassis', tz: '铝合金、锻碳与金属结构。避震、TOE、Caster 和阿克曼都能快调。', te: 'Aluminum alloy, forged carbon and metal. Shocks, toe, caster and Ackermann all adjust quickly.',
     src: ['img/red.webp', 'img/black.webp', 'img/purple.webp'] },
+  { zh: '隐形车壳柱', en: 'BODY POSTS', fz: 17, fe: 12.9, g: '#efeae0', w: 36, side: 16,
+    hz: '成套车壳柱', he: 'Complete post set', tz: '车架不含车壳柱，装车壳时另配。', te: 'The chassis does not include body posts, so add these when you fit a shell.',
+    src: ['img/post_r.webp', 'img/post_k.webp', 'img/post_p.webp'] },
   { zh: '舵机', en: 'SERVO', fz: 27, fe: 22, g: '#ff9436', w: 34, side: 15,
-    hz: '前出线或后出线', he: 'Front or rear wire exit', tz: '外壳印有棋盘格和 Drift Queen 标识，和车架同色。', te: 'Checkered Drift Queen case, color-matched to the chassis.',
+    hz: '前出线或后出线', he: 'Front or rear wire exit', tz: '外壳印有棋盘格和 Drift Queen 标识，三种颜色可选。', te: 'Checkered Drift Queen case in three colors.',
     src: ['img/servo_r.webp', 'img/servo_k.webp', 'img/servo_p.webp'] },
   { zh: '陀螺仪', en: 'GYRO', fz: 26, fe: 28, g: '#c6b3ff', w: 44, side: 18,
     hz: '5 档超稳陀螺仪', he: 'Five-setting gyro', tz: '附连接线，三色外壳可选。', te: 'Comes with its cable, in three case colors.',
     src: ['img/gyro_r.webp', 'img/gyro_k.webp', 'img/gyro_p.webp'] },
   { zh: '外转子套装', en: 'OUTRUNNER', fz: 17, fe: 13.4, g: '#8fd8f7', w: 48, side: 20,
     hz: '电机加电调', he: 'Motor and ESC', tz: '电机标注 6000KV，电机和电调配成一套。', te: 'A matched set, with the motor marked 6000KV.',
-    src: ['img/motor_r.webp', 'img/motor_k.webp', 'img/motor_p.webp'] },
-  { zh: '隐形车壳柱', en: 'BODY POSTS', fz: 17, fe: 12.9, g: '#efeae0', w: 36, side: 16,
-    hz: '成套车壳柱', he: 'Complete post set', tz: '车架不含车壳柱，装车壳时另配。', te: 'The chassis does not include body posts, so add these when you fit a shell.',
-    src: ['img/post_r.webp', 'img/post_k.webp', 'img/post_p.webp'] }
+    src: ['img/motor_r.webp', 'img/motor_k.webp', 'img/motor_p.webp'] }
 ];
 const sm = (s) => s.replace('.webp', '_s.webp');
 class Component extends DCLogic {
@@ -207,7 +206,8 @@ class Component extends DCLogic {
         this.el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
       },
       ground: it.g, ab: tick % 2 ? 'b' : 'a', name: nm(p), nameSize: 'clamp(40px, ' + (z ? it.fz : it.fe) + 'vw, ' + Math.round((z ? it.fz : it.fe) * 16) + 'px)',
-      head: z ? it.hz : it.he, text: z ? it.tz : it.te, isCar: p === 0, notCar: p !== 0,
+      head: z ? it.hz : it.he, text: z ? it.tz : it.te, isCar: p === 0, isPost: p === 1, isElec: p > 1,
+      groups: [[z ? '车架结构' : 'Chassis', p < 2, 0], [z ? '电子设备' : 'Electronics', p > 1, 2]].map(([name, on, to]) => ({ name, on: on ? 'true' : 'false', bg: on ? '#160b36' : 'transparent', fg: on ? '#ffffff' : '#160b36', pick: () => on || this.go(to) })),
       trio: it.src.map((src, k) => {
         const main = k === i, s = side[(k - i + 3) % 3 - 1];
         return { src: main ? src : sm(src), l: main ? 58 : s.l, t: main ? 50 : s.t, w: main ? it.w : it.side, z: main ? 2 : 1, r: main ? -10 : 20, d: main ? 60 : 240 + k * 60,
