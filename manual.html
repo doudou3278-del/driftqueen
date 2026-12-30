@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Zoom24 互动说明书 | Drift Queen</title>
+<meta name="description" content="30 步装好 Zoom24">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+@property --g{syntax:'<color>';inherits:true;initial-value:#a3151b}
+@property --d1{syntax:'<color>';inherits:true;initial-value:#ff3b3d}
+@property --d2{syntax:'<color>';inherits:true;initial-value:#c9242a}
+@property --d3{syntax:'<color>';inherits:true;initial-value:#4a1012}
+body{margin:0;background:#0d0a0b}
+a{color:#fff;text-decoration:none}a:hover{color:#ffb9b5}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
+.z{transition:--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
+.c0{--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
+.c1{--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
+.c2{--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
+.h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
+.zh .e,.en .c{display:none}
+.zh .lz,.en .le{background:#fff;color:#141112}
+@keyframes popa{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
+@keyframes popb{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.12}100%{opacity:1;scale:1}}
+@keyframes ina{from{opacity:0}}@keyframes inb{from{opacity:0}}
+@keyframes land{0%{opacity:0;scale:.82}55%{opacity:1;scale:1.05}100%{scale:1}}
+.a .p{animation:popa .55s cubic-bezier(.3,.9,.4,1) backwards}.b .p{animation:popb .55s cubic-bezier(.3,.9,.4,1) backwards}
+.a .ar{animation:ina .5s ease backwards}.b .ar{animation:inb .5s ease backwards}
+.p,.ar{transition:transform .55s cubic-bezier(.6,0,.8,.4),opacity .25s ease .32s}
+.res{opacity:0}.res.on{opacity:1;animation:land .6s cubic-bezier(.3,.9,.4,1) .3s backwards}
+.pg{grid-template-columns:repeat(auto-fill,minmax(148px,1fr))}@media(max-width:700px){.pg{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hd{padding-top:14px!important;justify-content:space-between;gap:4px 16px!important}.hd img{width:92px!important}.hd nav{gap:0 18px!important;font-size:15px!important}.hd button{padding:0 10px!important}.hd nav a:last-child{display:none}
+.mn{gap:16px!important;padding-top:16px!important}.lc{display:contents!important}
+.t1{display:none}.nt{order:1;width:100%;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;min-height:104px}
+.nn{font-size:84px!important}.tt{margin:0!important;min-height:0!important;font-size:17px!important}
+.sg{order:2}.bt{order:3;width:100%;margin:0!important;gap:8px!important}
+.rl{grid-template-columns:repeat(10,minmax(0,1fr))!important;gap:3px!important;padding-top:16px!important}
+.uc{width:calc(50% - 5px)!important;gap:8px!important;padding:6px!important}.uc>span:first-child{width:52px!important;height:52px!important}
+#parts{margin-top:56px!important;padding-top:56px!important}}
+.seen .q{animation:popa .5s cubic-bezier(.3,.9,.4,1) backwards}
+@media(prefers-reduced-motion:reduce){.z,.p,.ar,.q,.res.on{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div class="z {{ look }}" style="min-height: 900px; font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; color: #ffffff; font-size: 17px; line-height: 1.6; overflow: hidden; background: radial-gradient(ellipse 900px 700px at 30% 420px, var(--g) 0%, transparent 74%), #0d0a0b">
+<header class="hd" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 40px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
+<a href="./" aria-label="Drift Queen 首页 Home" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
+<nav aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
+<a href="./"><span class="c">回主页</span><span class="e" lang="en">Home</span></a>
+<a href="zoom24.html">Zoom24</a>
+<a href="#parts"><span class="c">零件表</span><span class="e" lang="en">Parts list</span></a>
+</nav>
+<div style="margin-left: auto; display: flex; border: 1px solid #ffffff; font-size: 15px; font-weight: 600">
+<button type="button" class="lz" onClick="{{ toZh }}" style="height: 44px; padding: 0 16px; border: 0">中文</button>
+<button type="button" class="le" onClick="{{ toEn }}" style="height: 44px; padding: 0 16px; border: 0">English</button>
+</div>
+</header>
+
+<main id="stage" class="mn" style="display: flex; flex-wrap: wrap; align-items: stretch; gap: 28px 40px; padding: 28px clamp(20px, 4.4vw, 64px) 0">
+<div class="lc" style="flex: 1 1 min(100%, 330px); min-width: 0; display: flex; flex-direction: column">
+<h1 class="t1" style="margin: 0; font-size: 18px; font-weight: 600; line-height: 1.4"><span class="c">Zoom24 组装说明</span><span class="e" lang="en">Zoom24 assembly guide</span></h1>
+<div class="nt">
+<p class="h nn" style="margin: 0; line-height: 0.95; font-size: clamp(104px, 14vw, 208px); letter-spacing: -0.04em">{{ num }}</p>
+<p class="tt" aria-live="polite" style="margin: 16px 0 0; min-height: 122px; font-size: 24px; line-height: 1.45; font-weight: 700">{{ title }}</p>
+</div>
+<div class="bt" style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px">
+<button type="button" onClick="{{ go }}" style="flex: 1 1 160px; height: 60px; padding: 0 20px; border: 0; background: #ffffff; color: #141112; font-size: 20px; font-weight: 800">{{ goText }}</button>
+<button type="button" onClick="{{ back }}" style="flex: 1 1 96px; height: 60px; padding: 0 16px; border: 2px solid #ffffff; background: none; font-weight: 700"><span class="c">上一步</span><span class="e" lang="en">Back</span></button>
+<button type="button" aria-pressed="{{ autoOn }}" onClick="{{ auto }}" style="flex: 1 1 100%; height: 52px; padding: 0 16px; border: 2px solid #ffffff; background: none; font-weight: 700">{{ autoText }}</button>
+</div>
+</div>
+
+<button type="button" class="sg" onClick="{{ go }}" aria-label="{{ goText }}" style="touch-action: manipulation; flex: 2.3 1 min(100%, 560px); min-width: 0; padding: 0; border: 0; background: #ffffff; align-self: flex-start">
+<span class="{{ ab }}" style="display: block; position: relative; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size">
+<sc-for list="{{ pieces }}" as="p" hint-placeholder-count="6">
+<span class="{{ p.k }}" style="position: absolute; overflow: hidden; left: {{ p.x }}%; top: {{ p.y }}%; width: {{ p.w }}%; height: {{ p.h }}%; animation-delay: {{ p.d }}ms; transform: {{ p.t }}; opacity: {{ p.o }}"><img src="{{ sheet }}" alt="" style="position: absolute; max-width: none; height: auto; width: {{ p.iw }}%; left: {{ p.ix }}%; top: {{ p.iy }}%"></span>
+</sc-for>
+<img class="res {{ resOn }}" src="{{ result }}" alt="{{ title }}" style="position: absolute; height: auto; left: {{ rx }}%; top: {{ ry }}%; width: {{ rw }}%">
+<img src="{{ sheet2 }}" alt="" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+<img src="{{ result2 }}" alt="" aria-hidden="true" style="position: absolute; width: 1px; height: 1px; opacity: 0">
+</span>
+</button>
+</main>
+
+<div class="rl" role="group" aria-label="步骤 Steps" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: 4px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
+<sc-for list="{{ rail }}" as="s" hint-placeholder-count="30">
+<button type="button" aria-label="{{ s.label }}" aria-current="{{ s.cur }}" onClick="{{ s.pick }}" style="height: 46px; padding: 0; border: 0; border-top: 4px solid {{ s.line }}; background: {{ s.bg }}; color: {{ s.fg }}; font-weight: 700; font-size: 15px">{{ s.n }}</button>
+</sc-for>
+</div>
+
+<section style="padding: 36px clamp(20px, 4.4vw, 64px) 0; min-height: 200px">
+<h2 style="margin: 0 0 16px; font-size: 20px; font-weight: 700"><span class="c">这一步用到</span><span class="e" lang="en">Parts for this step</span></h2>
+<div class="{{ ab }}" style="display: flex; flex-wrap: wrap; gap: 14px">
+<sc-for list="{{ used }}" as="u" hint-placeholder-count="4">
+<div class="p uc" style="animation-delay: {{ u.d }}ms; display: flex; align-items: center; gap: 14px; width: 248px; background: #ffffff; color: #141112; padding: 8px 14px 8px 8px; box-sizing: border-box">
+<span style="flex: none; position: relative; overflow: hidden; width: 76px; height: 76px"><img src="img/parts.webp" alt="" style="position: absolute; width: 1000%; max-width: none; height: auto; left: {{ u.x }}%; top: {{ u.y }}%"></span>
+<span style="min-width: 0; font-size: 15px; line-height: 1.35"><strong style="display: block; font-size: 20px">{{ u.n }}</strong>{{ u.name }}</span>
+</div>
+</sc-for>
+</div>
+</section>
+
+<section id="parts" ref="{{ partsRef }}" style="margin-top: 88px; padding: 80px clamp(20px, 4.4vw, 64px) 96px; background: #ffffff; color: #141112">
+<div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 48px; margin-bottom: 40px">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6.6vw, 96px); line-height: 1.05"><span class="c">88 种零件</span><span class="e" lang="en">All 88 parts</span></h2>
+<p style="margin: 0; max-width: 480px"><span class="c">点零件会跳到用它的那一步。车架已做分包处理，数量仅供参考；不包含舵机和车壳柱。</span><span class="e" lang="en">Tap a part to jump to the step that uses it. The chassis is pre-packaged, so quantities are for reference only. Servo and body posts are not included.</span></p>
+</div>
+<div class="pg {{ seen }}" style="display: grid; gap: 28px 16px">
+<sc-for list="{{ parts }}" as="u" hint-placeholder-count="16">
+<button type="button" class="q" onClick="{{ u.pick }}" style="animation-delay: {{ u.d }}ms; display: flex; flex-direction: column; padding: 0; border: 0; border-top: 2px solid #141112; background: none; text-align: left; font-size: 14px; line-height: 1.4">
+<span style="display: block; position: relative; overflow: hidden; width: 100%; aspect-ratio: 1"><img src="img/parts.webp" alt="" loading="lazy" style="position: absolute; width: 1000%; max-width: none; height: auto; left: {{ u.x }}%; top: {{ u.y }}%"></span>
+<strong style="font-size: 20px; line-height: 1.3">{{ u.n }}</strong>
+<span>{{ u.name }} {{ u.q }}</span>
+<span style="color: #b3191f; font-weight: 700">{{ u.where }}</span>
+</button>
+</sc-for>
+</div>
+</section>
+</div>
+</template>
+<div id="root"></div>
+<script src="assets/runtime.js"></script>
+<script>
+const STEPS = [
+{"z":"把后接杯轮夹着 64P-48 齿轮，按入螺丝固定起来。","e":"Clamp the 64P-48 gear with the rear hub carrier, then press it into place and secure with screws.","u":[32,35,36,37],"s":"img/e1.webp","r":"img/r1.webp","R":[27.37,25.3,45.26],"red":1,"P":[[29.56,29.22,20.33,39.84,522.39,0.0,0.0,0,0],[4.15,28.31,19.11,24.57,555.56,0.0,-163.79,18,4],[48.75,39.43,18.43,27.51,576.13,-439.92,0.0,-13,-2],[71.58,63.4,10.92,8.29,972.22,-313.19,-485.37,-26,-10],[73.02,48.74,14.49,13.75,732.98,-134.03,-292.65,-28,-3],[83.64,64.11,12.21,4.96,869.57,-372.05,-812.24,-35,-9],[16.74,33.36,60.15,31.85,176.54,-34.3,0.0,-5,0]]},
+{"z":"把轴承放入波箱中。","e":"Insert the bearing into the gearbox.","u":[29,30,41],"s":"img/e2.webp","r":"img/r2.webp","R":[14.42,11.89,71.16],"red":1,"P":[[67.3,31.23,28.7,55.3,441.64,-118.61,0.0,0,0],[4.18,13.48,33.69,55.42,376.34,0.0,0.0,42,9],[38.95,28.21,9.33,27.77,1359.22,-719.42,-201.3,27,9],[62.5,44.63,9.33,18.47,1359.22,-823.3,-302.61,10,3],[17.76,32.92,66.74,40.45,189.96,0.0,-138.21,21,3]]},
+{"z":"如图把波箱和齿轮连接起来，拧入螺丝固定。","e":"Connect the gearbox to the gear as shown, then tighten screws to secure.","u":[31,41,45],"s":"img/e3.webp","r":"img/r3.webp","R":[20.26,7.75,59.47],"red":1,"P":[[45.73,34.1,29.97,34.37,376.34,-156.72,0.0,0,0],[4.16,41.62,12.25,13.21,921.05,-671.05,-368.29,35,2],[16.81,42.91,6.12,15.9,1842.11,-1236.84,-306.08,29,0],[22.93,18.85,23.2,48.23,486.11,0.0,0.0,18,4],[72.15,33.14,23.12,48.01,487.8,-101.74,0.0,-16,-3],[89.96,64.29,5.96,10.1,1891.89,-1589.19,-481.91,-23,-9],[14.07,41.3,75.4,28.46,149.57,0.0,-170.94,6,-2]]},
+{"z":"安装底盘金属，拧入螺丝固定。","e":"Install the metal chassis component and secure with screws.","u":[14,69],"s":"img/e4.webp","r":"img/r4.webp","R":[15.9,5.0,68.19],"red":1,"P":[[40.41,36.68,55.41,53.85,223.29,0.0,0.0,0,0],[4.18,21.84,61.42,20.74,201.44,0.0,-261.93,23,16],[43.33,9.58,5.74,9.31,2153.85,-1075.38,-583.54,15,26],[56.67,12.41,9.81,8.72,1261.26,-691.89,-622.97,5,25],[67.28,15.59,8.84,4.01,1400.0,-883.0,-1355.88,-3,24],[45.01,18.42,15.47,31.7,800.0,-360.57,0.0,11,15]]},
+{"z":"安装马达座，拧入螺丝固定。","e":"Install the motor mount and secure with screws.","u":[40,45],"s":"img/e5.webp","r":"img/r5.webp","R":[4.37,5.09,91.26],"red":1,"P":[[4.21,13.8,56.7,72.41,256.41,0.0,0.0,0,0],[61.94,25.7,12.88,45.69,1129.03,-443.55,0.0,-25,1],[76.06,66.41,7.37,6.51,1971.83,-1654.93,0.0,-33,-10],[79.07,42.18,16.72,16.48,869.57,-627.33,0.0,-38,0],[45.12,44.39,34.06,23.95,426.83,-206.71,0.0,-21,-3]]},
+{"z":"如图塞入轴承，再卡入小圆柱。","e":"Insert the bearing as shown, then clip in the small cylinder pin.","u":[38,41],"s":"img/e6.webp","r":"img/r6.webp","R":[4.0,7.97,92.0],"red":1,"P":[[4.8,5.26,90.3,89.47,153.68,0.0,0.0,0,0],[73.99,55.75,8.82,12.95,1573.03,-1460.67,0.0,-20,-6],[48.91,51.39,37.76,18.77,367.45,-240.16,0.0,-12,-6]]},
+{"z":"安装齿轮和大齿盖，拧入螺丝固定。","e":"Install the gear and main gear cover, then secure with screws.","u":[33,39,45],"s":"img/e7.webp","r":"img/r7.webp","R":[4.0,5.09,92.0],"red":1,"P":[[4.17,14.98,68.19,70.05,170.94,0.0,0.0,0,0],[68.61,59.71,10.49,21.2,1111.11,-653.17,0.0,-25,-11],[80.26,72.59,6.41,6.88,1818.18,-1640.26,0.0,-32,-14],[83.26,66.82,12.57,5.44,927.15,0.0,-1295.92,-36,-10],[54.54,56.05,25.48,17.54,457.52,-311.44,0.0,-20,-8]]},
+{"z":"如图安装左右后摆臂、新后杯，拧入螺丝固定。","e":"Install the left and right rear suspension arms and new rear hub carriers as shown, then secure with screws.","u":[14,30,43,45,46,54,59],"s":"img/e8.webp","r":"img/r8.webp","R":[4.0,15.52,92.0],"red":1,"P":[[4.15,56.45,8.72,11.13,1186.44,-372.03,-815.93,46,4],[4.52,25.22,16.4,26.41,630.63,-443.69,0.0,43,17],[15.23,43.55,20.54,18.52,503.6,-92.45,-353.19,34,9],[37.7,56.95,25.57,11.82,404.62,0.0,-768.33,17,4],[56.39,45.91,8.79,10.35,1176.47,-471.43,-878.1,9,10],[57.35,34.38,20.84,13.7,496.45,-393.97,-477.7,4,15],[64.74,57.34,18.7,25.03,553.36,0.0,-261.42,0,0],[68.51,18.32,19.88,15.86,520.45,-311.52,-412.42,-3,23],[69.25,8.37,8.05,8.08,1284.4,-627.52,-1124.39,1,30],[74.13,56.16,21.8,16.16,474.58,-182.71,-404.88,-8,3],[75.01,84.04,9.02,7.59,1147.54,-653.28,-1197.4,-4,-9],[76.2,46.4,6.28,11.53,1647.06,-411.76,-788.03,-4,9],[5.85,19.51,72.49,65.03,142.71,0.0,0.0,22,9]]},
+{"z":"安装后摆臂，再放入齿轮保护后，拧入螺丝固定。","e":"Install the rear suspension arm, insert the gear guard, then secure with screws.","u":[45,65],"s":"img/e9.webp","r":"img/r9.webp","R":[6.86,5.0,86.28],"red":1,"P":[[15.33,38.3,63.26,56.44,213.41,0.0,0.0,0,0],[37.9,31.61,19.29,20.44,700.0,-533.0,0.0,0,13],[47.25,22.87,27.68,11.31,487.8,0.0,-503.41,-10,20],[47.35,8.86,4.05,10.29,3333.33,-692.86,-553.75,-2,28],[55.26,5.26,6.85,18.0,1971.83,-1788.73,0.0,-8,27],[66.06,9.24,8.87,10.29,1521.74,-366.3,-553.75,-16,27],[75.12,11.94,9.55,4.5,1414.14,-437.37,-1265.71,-23,27],[38.57,15.29,38.76,52.07,348.26,-164.18,0.0,-8,13]]},
+{"z":"安装新后油压金属，拧入螺丝固定。","e":"Install the new metal rear oil shock component and secure with screws.","u":[45,55],"s":"img/e10.webp","r":"img/r10.webp","R":[4.0,14.86,92.0],"red":1,"P":[[4.15,22.45,84.42,55.09,128.32,0.0,0.0,0,0],[80.91,55.88,11.68,5.06,927.15,-588.74,-1097.96,-28,-4],[81.22,47.94,6.65,6.4,1627.91,-824.42,-867.74,-27,-1],[89.19,40.41,6.65,6.29,1627.91,-929.07,-881.97,-32,3],[34.87,26.79,54.55,42.09,198.58,0.0,-131.86,-11,1]]},
+{"z":"如图组装接杯。","e":"Assemble the hub carrier as shown.","u":[19,47,48,50,51,52],"s":"img/e11.webp","r":"img/r11.webp","R":[4.0,9.2,92.0],"red":1,"P":[[57.2,34.83,38.69,42.21,206.53,0.0,0.0,0,0],[4.11,42.6,4.84,14.73,1652.27,0.0,-402.99,49,3],[9.99,44.94,4.95,13.92,1615.56,-204.44,-426.32,45,2],[16.04,46.19,4.84,14.29,1652.27,-104.55,-415.38,41,1],[20.87,49.85,15.28,13.7,523.02,-100.0,-433.16,34,0],[28.9,40.99,5.22,6.59,1530.53,-1228.42,-900.0,32,6],[36.54,53.66,15.61,11.43,511.97,-206.69,-519.23,23,-2],[37.85,30.0,22.59,18.98,353.77,-239.9,0.0,19,9],[57.86,22.96,15.83,7.03,504.86,-303.82,-843.75,8,15],[61.49,30.07,1.26,11.5,6321.74,-2434.78,-515.92,10,11],[80.83,29.19,15.06,24.33,530.66,-258.39,0.0,-8,8],[13.62,43.41,79.69,16.56,100.28,0.0,-256.64,16,2]]},
+{"z":"如图组装拉杆。","e":"Assemble the tie rod as shown.","u":[28,56,67],"s":"img/e12.webp","r":"img/r12.webp","R":[6.88,5.0,86.24],"red":1,"P":[[4.16,27.73,20.73,20.09,538.46,0.0,0.0,0,0],[4.72,50.9,13.23,19.24,843.37,-323.49,0.0,2,-12],[35.73,43.46,21.76,17.86,512.82,-327.47,0.0,-22,-8],[66.5,52.71,21.45,19.56,520.45,-98.14,0.0,-44,-13],[81.25,31.88,14.59,18.07,765.03,-386.34,0.0,-52,-2],[8.78,42.19,79.32,15.94,140.7,0.0,-128.67,-24,-7]]},
+{"z":"如图组装避震器。","e":"Assemble the shock absorber as shown.","u":[77,78,79,80,81,82],"s":"img/e13.webp","r":"img/r13.webp","R":[4.0,14.14,92.0],"red":0,"P":[[4.09,36.73,10.93,22.76,1138.21,0.0,0.0,11,0],[17.16,38.03,15.82,22.04,786.52,-71.35,0.0,0,0],[35.56,43.24,17.6,12.09,707.07,-347.98,0.0,-14,0],[58.49,42.18,14.84,17.3,838.32,-310.18,0.0,-29,-1],[75.56,41.23,4.98,21.33,2500.0,-551.79,0.0,-37,-1],[82.93,42.06,12.89,21.1,965.52,-254.48,0.0,-45,-2]]},
+{"z":"如图安装避震器，拧入螺丝固定。","e":"Install the shock absorber as shown and secure with screws.","u":[34,45,71,83,84],"s":"img/e14.webp","r":"img/r14.webp","R":[4.0,12.66,92.0],"red":1,"P":[[4.0,16.0,62.62,58.46,163.36,0.0,0.0,0,0],[51.21,69.97,7.89,10.13,1296.3,-1156.48,-580.77,-14,-16],[64.72,52.24,6.94,27.96,1473.68,-888.42,-210.45,-23,-11],[64.87,40.45,8.11,10.23,1261.26,-1021.62,-575.24,-24,0],[67.94,22.23,6.43,10.72,1590.91,-1184.09,-549.09,-25,9],[76.27,77.87,6.72,6.14,1521.74,-58.7,-1896.83,-31,-19],[77.51,56.33,5.92,5.65,1728.4,-185.19,-2060.34,-32,-7],[77.95,30.51,6.94,24.94,1473.68,-992.63,-235.94,-32,1],[88.98,52.92,3.65,10.13,2800.0,0.0,-1149.04,-39,-7],[89.64,34.61,6.21,5.07,1647.06,-276.47,-2298.08,-40,4],[28.7,23.5,61.38,57.19,166.67,0.0,-102.9,-17,-4]]},
+{"z":"安装底盘，拧入螺丝固定。","e":"Install the chassis and secure with screws.","u":[14,68],"s":"img/e15.webp","r":"img/r15.webp","R":[4.91,5.0,90.17],"red":1,"P":[[23.16,37.48,72.66,49.98,177.44,-73.38,0.0,0,0],[4.18,19.55,50.01,31.68,257.83,0.0,-165.5,21,14],[25.46,12.55,25.6,15.1,503.6,-196.76,-347.15,15,22],[26.56,19.79,52.95,51.94,243.48,0.0,0.0,5,9]]},
+{"z":"如图组装一体舵机座、上下摆和后车壳柱，拧入螺丝固定。","e":"Assemble the integrated servo mount, upper and lower suspension arms, and rear body posts as shown, then secure with screws.","u":[1,4,14,16,45,85,86],"s":"img/e16.webp","r":"img/r16.webp","R":[6.53,9.02,86.95],"red":1,"P":[[57.07,53.96,38.93,27.83,220.13,0.0,-167.45,0,0],[4.12,49.31,32.26,15.34,265.65,0.0,-487.23,39,6],[17.83,25.39,29.69,22.53,288.66,-131.96,-206.88,31,16],[21.26,67.34,3.86,6.2,2222.22,-201.59,-1457.89,37,-1],[27.75,72.4,3.86,6.12,2222.22,-307.94,-1477.33,33,-4],[32.52,73.14,9.37,4.08,915.03,-170.59,-2216.0,28,-4],[62.58,42.86,27.24,12.08,314.61,-201.8,-618.92,0,10],[68.09,29.07,8.63,12.57,992.91,-534.04,-594.81,3,17],[68.46,18.29,3.67,7.51,2333.33,0.0,-1204.35,4,24],[76.47,33.31,13.34,12.73,642.2,-243.58,-587.18,-5,15],[77.02,22.54,3.61,7.51,2372.88,-108.47,-1204.35,-2,22],[81.8,24.5,9.18,4.0,933.33,-278.67,-2261.22,-7,22],[22.55,26.05,56.93,46.28,150.54,0.0,0.0,18,10]]},
+{"z":"如图安装上下摆臂。","e":"Install the upper and lower suspension arms as shown.","u":[7,8,27],"s":"img/e17.webp","r":"img/r17.webp","R":[14.21,16.88,71.58],"red":1,"P":[[64.66,41.29,31.23,31.87,238.1,0.0,0.0,0,0],[4.11,47.66,10.3,12.32,721.65,0.0,-423.56,50,2],[10.64,53.4,8.45,8.22,880.5,-124.53,-635.34,46,0],[15.26,44.62,5.79,7.58,1284.4,-331.19,-688.79,43,5],[17.55,26.91,28.47,27.55,261.19,-110.45,0.0,34,9],[47.66,55.88,8.18,13.95,909.09,-779.22,-230.46,20,-3],[51.86,64.38,7.97,7.15,933.33,-316.0,-729.7,17,-6],[56.85,55.88,6.96,7.15,1068.7,-479.39,-729.7,14,-1],[58.87,61.19,7.01,4.46,1060.61,-578.03,-1169.84,13,-3],[10.53,46.32,63.53,19.76,117.06,0.0,-162.72,27,1]]},
+{"z":"安装一体舵机座，拧入螺丝固定。","e":"Install the integrated servo mount and secure with screws.","u":[14],"s":"img/e18.webp","r":"img/r18.webp","R":[4.0,13.1,92.0],"red":1,"P":[[27.4,17.79,68.6,41.29,154.53,0.0,0.0,0,0],[4.08,51.01,39.6,31.2,267.69,0.0,-133.66,26,-15],[29.82,19.11,6.59,6.56,1609.2,0.0,-1116.92,20,8],[36.56,23.55,6.59,6.66,1609.2,-1443.68,-625.76,15,6],[41.41,18.4,7.57,3.43,1400.0,-91.0,-2135.29,12,10],[30.8,25.97,54.9,31.1,193.1,-72.69,-134.09,2,-2]]},
+{"z":"如图先组装好拉杆，再进行安装。","e":"Assemble the tie rod first as shown, then install it.","u":[10,56],"s":"img/e19.webp","r":"img/r19.webp","R":[6.73,5.0,86.53],"red":1,"P":[[4.14,36.28,14.54,16.76,676.33,-281.16,0.0,30,-1],[20.15,52.86,16.57,17.04,593.22,-144.92,0.0,18,-10],[41.85,30.1,23.74,25.1,414.2,0.0,0.0,0,0],[68.33,52.95,27.53,6.09,357.14,0.0,-418.46,-20,-7],[16.92,43.02,26.83,10.49,366.49,-207.59,0.0,16,-3]]},
+{"z":"如图先组装好前波箱和前油压，再进行安装。","e":"Assemble the front gearbox and front oil shocks first as shown, then install them.","u":[9,14,15,27],"s":"img/e20.webp","r":"img/r20.webp","R":[5.74,5.0,88.52],"red":1,"P":[[4.0,23.85,12.71,24.96,703.52,-508.54,0.0,42,13],[16.33,29.04,12.27,10.9,729.17,-190.62,-289.84,33,14],[28.6,24.44,23.13,23.94,386.74,0.0,-132.03,21,13],[60.22,44.89,19.1,31.26,468.23,0.0,0.0,0,0],[81.5,67.29,14.5,1.96,616.74,-247.58,-1613.04,-13,-4],[11.22,31.43,45.04,28.2,198.58,-42.98,0.0,25,8]]},
+{"z":"如图安装新舵机和机臂，拧入螺丝固定。","e":"Install the new servo and servo arm as shown, then secure with screws.","u":[2,14,17,25],"s":"img/e21.webp","r":"img/r21.webp","R":[4.0,13.55,92.0],"red":1,"P":[[4.19,5.85,91.61,67.3,148.62,0.0,-113.1,0,0],[18.68,73.53,22.66,9.98,600.86,-455.36,-762.34,14,-20],[30.55,83.52,10.79,10.63,1261.26,-852.25,-715.85,10,-26],[20.44,11.94,69.44,75.6,196.08,0.0,0.0,-4,-5]]},
+{"z":"如图先组装好拉杆，再进行安装。","e":"Assemble the tie rod first as shown, then install it.","u":[23,67],"s":"img/e22.webp","r":"img/r22.webp","R":[4.0,17.62,92.0],"red":1,"P":[[4.15,12.94,13.45,12.29,773.48,-566.3,0.0,53,34],[21.46,21.66,13.6,13.18,765.03,-457.92,0.0,40,29],[39.97,25.92,12.34,14.57,843.37,-402.41,0.0,28,27],[59.44,66.94,12.04,14.66,864.2,-309.88,0.0,14,5],[76.23,80.91,19.62,6.14,530.3,0.0,-620.97,0,0],[16.19,19.88,37.01,37.75,281.12,0.0,0.0,36,24]]},
+{"z":"如图先组装好转向杯，再进行安装。","e":"Assemble the steering hub carrier first as shown, then install it.","u":[19,20,21,22,28],"s":"img/e23.webp","r":"img/r23.webp","R":[4.0,17.88,92.0],"red":1,"P":[[4.16,31.78,18.16,14.53,608.7,-51.3,-245.65,19,6],[24.22,36.0,9.0,20.95,1228.07,-1080.7,0.0,9,2],[31.56,67.79,9.71,11.9,1138.21,-388.62,-300.0,3,-13],[31.88,20.31,10.11,11.9,1093.75,-472.66,-300.0,3,12],[32.98,36.52,16.19,26.64,682.93,-499.02,0.0,0,0],[43.88,30.1,9.63,12.0,1147.54,-288.52,-297.37,-5,7],[52.57,48.95,9.0,20.74,1228.07,0.0,-172.08,-11,-5],[78.07,36.73,17.77,26.85,622.22,-352.89,0.0,-32,0],[20.9,32.42,62.39,35.27,177.22,0.0,0.0,-8,0]]},
+{"z":"如图安装避震器，再拧入螺丝固定。","e":"Install the shock absorber as shown, then secure with screws.","u":[45,71,83,84],"s":"img/e24.webp","r":"img/r24.webp","R":[4.0,11.11,92.0],"red":1,"P":[[39.41,5.11,54.29,60.5,221.17,0.0,-111.53,0,0],[6.3,72.24,7.8,9.61,1538.46,-1269.23,-702.38,39,-22],[13.51,60.81,3.34,5.26,3589.74,-3205.13,-1282.61,36,-15],[18.57,51.89,8.75,23.1,1372.55,-728.43,-292.08,31,-15],[27.91,55.2,8.32,12.35,1443.3,-875.26,-546.3,24,-14],[27.91,70.18,3.43,5.15,3500.0,-3232.5,-1311.11,26,-20],[29.37,38.05,9.52,11.55,1261.26,-936.94,-584.16,23,-4],[30.83,89.63,3.34,5.15,3589.74,-3428.21,-1311.11,24,-30],[36.23,61.38,8.75,26.76,1372.55,-624.51,-252.14,18,-21],[49.01,71.67,7.38,11.66,1627.91,-1104.65,-578.43,10,-22],[13.59,24.56,68.1,67.01,176.32,0.0,0.0,13,-12]]},
+{"z":"如图安装前铲，拧入螺丝固定。","e":"Install the front splitter as shown and secure with screws.","u":[13,14],"s":"img/e25.webp","r":"img/r25.webp","R":[4.0,8.52,92.0],"red":1,"P":[[12.09,18.94,75.82,76.06,187.42,0.0,0.0,0,0],[27.72,5.27,34.71,20.17,409.36,0.0,-379.87,3,22],[57.97,18.26,10.15,4.6,1400.0,-346.0,-1664.71,-9,19],[21.73,21.78,50.04,59.01,283.98,-152.33,0.0,2,3]]},
+{"z":"如图安装电池扣，拧入螺丝固定。","e":"Install the battery clip as shown and secure with screws.","u":[45,71,72,73,74],"s":"img/e26.webp","r":"img/r26.webp","R":[4.0,15.66,92.0],"red":1,"P":[[15.62,13.67,68.75,81.11,169.7,0.0,0.0,0,0],[24.29,18.67,17.83,22.11,654.21,-549.07,0.0,12,13],[25.46,5.22,9.25,12.33,1261.26,0.0,-661.26,14,22],[29.21,42.89,6.25,4.22,1866.67,-338.67,-1931.58,12,5],[29.21,52.33,6.25,7.78,1866.67,-233.33,-1048.57,12,-1],[43.71,50.89,6.17,4.22,1891.89,-450.0,-1931.58,2,1],[44.46,13.22,4.67,12.33,2500.0,-205.36,-661.26,2,18],[31.37,17.44,28.5,55.33,409.36,-242.4,0.0,3,5]]},
+{"z":"如图安装楼板，拧入螺丝固定。","e":"Install the second floor plate as shown and secure with screws.","u":[14,45,75,76],"s":"img/e27.webp","r":"img/r27.webp","R":[4.0,21.99,92.0],"red":1,"P":[[4.17,40.98,91.74,41.0,130.72,0.0,-138.16,0,0],[34.32,15.96,7.97,7.42,1505.38,-464.52,-1321.54,8,22],[38.09,27.73,30.84,11.76,388.89,0.0,-833.98,-2,15],[39.29,39.72,5.48,11.31,2187.5,-568.75,-867.68,6,8],[41.86,19.62,3.0,7.42,4000.0,-1511.43,-1321.54,5,20],[45.29,16.76,13.71,7.31,875.0,-355.0,-1342.19,-1,22],[62.85,76.95,4.63,7.08,2592.59,-1355.56,-1385.48,-11,-10],[63.02,39.04,8.57,14.05,1400.0,-1075.0,-403.25,-12,8],[69.19,76.95,12.93,5.6,927.15,-523.18,-1753.06,-18,-10],[21.3,22.82,60.99,56.19,196.63,0.0,0.0,-1,6]]},
+{"z":"如图安装电调板，拧入螺丝固定。","e":"Install the ESC plate as shown and secure with screws.","u":[14,45,63,70],"s":"img/e28.webp","r":"img/r28.webp","R":[4.0,13.52,92.0],"red":1,"P":[[4.19,8.05,56.02,83.9,243.06,0.0,0.0,0,0],[53.31,15.96,26.06,42.01,522.39,0.0,-200.93,-24,7],[77.91,21.8,6.71,8.69,2028.99,-573.91,-971.64,-34,13],[82.0,8.83,11.67,14.0,1166.67,-226.67,-602.78,-39,18],[86.08,24.39,9.73,4.41,1400.0,-469.0,-1914.71,-41,12],[17.81,16.22,64.28,62.89,211.8,-87.75,0.0,-12,1]]},
+{"z":"如图安装后车壳柱，拧入螺丝固定。","e":"Install the rear body posts as shown and secure with screws.","u":[45,87],"s":"img/e29.webp","r":"img/r29.webp","R":[4.0,10.36,92.0],"red":1,"P":[[12.74,5.86,53.89,88.42,273.44,0.0,0.0,0,0],[19.37,22.42,10.42,4.77,1414.14,-1260.61,0.0,11,13],[67.58,44.74,14.95,18.95,985.92,-674.65,0.0,-25,-2],[72.53,12.04,14.74,18.95,1000.0,-788.57,0.0,-28,15],[26.11,19.05,46.11,63.72,319.63,-117.81,0.0,-7,0]]},
+{"z":"如图安装后扰流装配体，拧入螺丝固定。","e":"Install the rear spoiler assembly as shown, then secure with screws.","u":[45,88],"s":"img/e30.webp","r":"img/r30.webp","R":[4.0,16.61,92.0],"red":1,"P":[[12.53,19.2,74.95,75.8,176.1,0.0,0.0,0,0],[51.37,13.92,5.09,10.56,2592.59,-2185.19,0.0,-3,20],[56.36,5.25,20.74,10.56,636.36,0.0,-722.62,-12,24],[24.22,16.69,35.54,58.45,371.35,-211.94,0.0,6,6]]}
+];
+const PARTS = [
+["一体舵机座","Integrated Servo Mount",1],
+["新舵机","New Servo",1],
+["M2X3 螺丝（OP）","M2×3 Screw (OP)",2],
+["上摆固定","Upper Suspension Arm Mount",1],
+["上摆1","Upper Suspension Arm",1],
+["1.6 内牙拉杆 11MM（弯的）","1.6 Threaded Tie Rod 11mm (Bent)",6],
+["下摆1","Lower Suspension Arm",2],
+["上摆1R","Upper Suspension Arm",1],
+["前波箱支撑1","Front Gearbox Brace",1],
+["下摆柱子1","Lower Arm Pin 1",4],
+["2X15 pin","2×15 Pin",1],
+["M2X2","M2×2 Screw",10],
+["前铲","Front Splitter",1],
+["M2X4 平头","M2×4 Flat Head Screw",23],
+["前油压（金属矮 -2MM）","Front Oil Shock (Metal Short -2mm)",1],
+["下摆固定","Lower Suspension Arm Mount",1],
+["M2X4 螺丝（OP）","M2×4 Screw (OP)",12],
+["新转向杯 r","New Steering Hub Carrier R",1],
+["3X6X2.5 法兰轴承","3×6×2.5 Flange Bearing",4],
+["1.6 螺纹 2.0 头球头","1.6 Thread 2.0 Ball Joint",12],
+["前杯轴","Front Hub Shaft",2],
+["新转向杯 R1","New Steering Hub Carrier R1",1],
+["1.6 内牙拉杆 10MM","1.6 Threaded Tie Rod 10mm",2],
+["转向拉杆短","Short Steering Tie Rod",2],
+["新舵机臂1","New Servo Arm",1],
+["M2.5x5 沉头螺丝","M2.5×5 Countersunk Screw",1],
+["1.5X12 pin","1.5×12 Pin",4],
+["M2 螺纹 2.75 头球头","M2 Thread 2.75 Ball Joint",1],
+["波箱 L2","Gearbox L",1],
+["波箱 R","Gearbox R",1],
+["64P-15T","64P-15T Gear",1],
+["64P-48","64P-48 Gear",1],
+["64P-45T","64P-45T Gear",1],
+["15T 马达齿","15T Motor Pinion",1],
+["后轴接杯 L","Rear Hub Carrier L",1],
+["后轴接杯 R","Rear Hub Carrier R",1],
+["M2X8 平头","M2×8 Flat Head Screw",1],
+["1.5X6 pin","1.5×6 Pin",1],
+["大齿盖2","Main Gear Cover 2",1],
+["马达座","Motor Mount",1],
+["3X6X2.5 轴承","3×6×2.5 Bearing",6],
+["后摆臂可调1","Adjustable Rear Suspension Arm 1",1],
+["后摆臂 T","Rear Suspension Arm T",1],
+["后摆臂 W","Rear Suspension Arm W",1],
+["M2X6 螺丝（OP）","M2×6 Screw (OP)",8],
+["新后杯","New Rear Hub Carriers",2],
+["CVD 接杯狗骨1","CVD Hub Drive Shaft 1",2],
+["CVD 接杯1","CVD Hub 1",2],
+["CVD 插销","CVD Pin",2],
+["1X5.5 pin","1×5.5 Pin",2],
+["CVD 接杯卡环","CVD Hub Retaining Ring",2],
+["6X10X2.5 轴承套套","6×10×2.5 Bearing Set",2],
+["M1.6X3 杯头","M1.6×3 Socket Head Screw",2],
+["1.5X11 pin","1.5×11 Pin",2],
+["新后油压金属2","New Metal Rear Oil Shock 2",1],
+["1.6 内牙拉杆短 1MM","1.6 Threaded Short Tie Rod 1mm",4],
+["M1.6X6 机米","M1.6×6 Set Screw",2],
+["M1.4X3 机米","M1.4×3 Set Screw",2],
+["后摆臂可调 -R","Adjustable Rear Suspension Arm - R",1],
+["后摆臂 W-R","Rear Suspension Arm W-R",1],
+["后摆臂 T-R","Rear Suspension Arm T-R",1],
+["1.5X9 pin","1.5×9 Pin",2],
+["电调板1","ESC Plate 1",1],
+["M2 -10mm 铝柱","M2-10mm Aluminum Post",1],
+["齿轮保护","Gear Guard",1],
+["反牙拉杆 后用","Reverse Thread Tie Rod (Rear)",2],
+["反牙拉杆 后用","Reverse Thread Tie Rod (Rear)",2],
+["底盘 F","Front Chassis Plate",1],
+["底盘金属","Metal Chassis Part",1],
+["M2 -15 柱子","M2-15mm Post",2],
+["避震 O 圈 1 线径内径 3","Shock O-Ring, Wire Dia 1, ID 3",2],
+["电池口 T 垫片","Battery T Shim",2],
+["电池扣 金属 RL","Metal Battery Clip RL",1],
+["电池扣 金属 RR","Metal Battery Clip RR",1],
+["2 楼板","Second Floor Plate",1],
+["M2 -7 柱子","M2-7mm Post",2],
+["升级避震孔（简单10）","Upgrade Shock Bushing (Simple 10)",4],
+["1.8X12 避震芯（升级 简单）","1.8×12 Shock Shaft (Upgrade Simple)",4],
+["避震升级 op 绞牙环（简单1）","Shock Upgrade OP Thread Ring (Simple 1)",4],
+["弹簧升级（简单）","Upgrade Spring (Simple)",4],
+["避震下部升级 op（简单）","Shock Lower Upgrade OP (Simple)",4],
+["避震上部升级 op（简单）","Shock Upper Upgrade OP (Simple)",4],
+["避震头1","Shock Head 1",4],
+["避震头2","Shock Head 2",4],
+["后车壳柱","Rear Body Post",2],
+["后车壳柱","Rear Body Post",2],
+["后车壳柱","Rear Body Post",2],
+["后扰流装配体","Rear Spoiler Assembly",1]
+];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem('zoom24') || '{}'); } catch (e) {}
+    this.saved = s;
+    this.state = { i: [0, 1, 2].includes(s.i) ? s.i : 0, lang: s.lang === 'en' ? 'en' : 'zh', n: 0, done: false, tick: 0, auto: false, seen: false };
+    this.partsRef = (el) => {
+      if (this.io) { this.io.disconnect(); this.io = null; }
+      if (!el || this.state.seen || typeof IntersectionObserver === 'undefined') return;
+      this.io = new IntersectionObserver((es) => {
+        if (es.some((e) => e.isIntersecting)) { this.io && this.io.disconnect(); this.setState({ seen: true }); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      this.io.observe(el);
+    };
+  }
+  componentWillUnmount() { clearTimeout(this.timer); this.io && this.io.disconnect(); }
+  lang(l) {
+    this.setState({ lang: l });
+    try { localStorage.setItem('zoom24', JSON.stringify({ ...this.saved, i: this.state.i, lang: l })); } catch (e) {}
+  }
+  to(n, keep) {
+    n = Math.max(0, Math.min(29, n));
+    if (!keep) clearTimeout(this.timer);
+    this.setState((s) => ({ n, done: false, tick: s.tick + 1, auto: keep ? s.auto : false }));
+  }
+  step(keep) {
+    if (!this.state.done) { if (!keep) { clearTimeout(this.timer); } this.setState((s) => ({ done: true, auto: keep ? s.auto : false })); }
+    else this.to(this.state.n === 29 ? 0 : this.state.n + 1, keep);
+  }
+  run() {
+    const { n, done } = this.state;
+    const wait = done ? 1900 : STEPS[n].P.length * 130 + 1900;
+    this.timer = setTimeout(() => {
+      if (!this.state.auto) return;
+      if (this.state.done && this.state.n === 29) { this.setState({ auto: false }); return; }
+      this.step(true); this.run2();
+    }, wait);
+  }
+  run2() { setTimeout(() => this.state.auto && this.run(), 30); }
+  toggle() {
+    clearTimeout(this.timer);
+    if (this.state.auto) { this.setState({ auto: false }); return; }
+    if (this.state.n === 29 && this.state.done) this.to(0);
+    this.setState({ auto: true });
+    this.run2();
+  }
+  jump(k) {
+    this.to(k);
+    const el = document.getElementById('stage');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (el) el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+  }
+  renderVals() {
+    const { i, lang, n, done, tick, auto, seen } = this.state;
+    const z = lang === 'zh', S = STEPS[n], N = STEPS[Math.min(29, n + 1)];
+    const cell = (k) => ({ n: String(k), x: -((k - 1) % 10) * 100, y: -Math.floor((k - 1) / 10) * 100, name: z ? PARTS[k - 1][0] : PARTS[k - 1][1] });
+    const last = S.P.length - 1;
+    return {
+      look: 'c' + i + ' ' + lang, ab: tick % 2 ? 'b' : 'a', partsRef: this.partsRef, seen: seen ? 'seen' : '',
+      num: String(n + 1).padStart(2, '0'), title: z ? S.z : S.e,
+      sheet: S.s, result: S.r, sheet2: N.s, result2: N.r,
+      rx: S.R[0], ry: S.R[1], rw: S.R[2], resOn: done ? 'on' : '',
+      pieces: S.P.map((q, k) => {
+        const arrow = S.red && k === last;
+        return { k: arrow ? 'ar' : 'p', x: q[0], y: q[1], w: q[2], h: q[3], iw: q[4], ix: q[5], iy: q[6], d: arrow ? k * 130 + 250 : k * 130,
+          t: done && !arrow ? 'translate(' + q[7] + 'cqw,' + q[8] + 'cqw)' : 'translate(0,0)', o: done ? 0 : 1 };
+      }),
+      toZh: () => this.lang('zh'), toEn: () => this.lang('en'),
+      go: () => this.step(false), back: () => (done ? this.setState({ done: false, tick: tick + 1 }) : this.to(n - 1)), auto: () => this.toggle(),
+      autoOn: auto ? 'true' : 'false',
+      goText: !done ? (z ? '装上' : 'Put together') : n === 29 ? (z ? '从头再看' : 'Start over') : (z ? '下一步' : 'Next step'),
+      autoText: auto ? (z ? '停止播放' : 'Stop') : (z ? '自动播放全部步骤' : 'Play all steps'),
+      rail: STEPS.map((_, k) => ({ n: String(k + 1), label: (z ? '第 ' + (k + 1) + ' 步' : 'Step ' + (k + 1)), cur: k === n ? 'step' : 'false', pick: () => this.to(k),
+        line: k <= n ? '#ffffff' : 'rgba(255,255,255,.35)', bg: k === n ? '#ffffff' : 'transparent', fg: k === n ? '#141112' : '#ffffff' })),
+      used: S.u.map((k, j) => ({ ...cell(k), d: 200 + j * 110 })),
+      parts: PARTS.map((p, k) => {
+        const at = STEPS.map((s, j) => (s.u.includes(k + 1) ? j : -1)).filter((j) => j >= 0);
+        return { ...cell(k + 1), q: '×' + p[2], d: Math.min(k, 40) * 35, where: at.length ? (z ? '第 ' + at.map((j) => j + 1).join('、') + ' 步' : 'Step ' + at.map((j) => j + 1).join(', ')) : '', pick: () => at.length && this.jump(at[0]) };
+      })
+    };
+  }
+}
+mount(Component);
+</script>
+</body>
+</html>

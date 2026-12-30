@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Drift Queen</title>
+<meta name="description" content="1/24 漂移车架与配件">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="assets/fonts.css">
+<style>
+@property --g{syntax:'<color>';inherits:true;initial-value:#a3151b}
+@property --d1{syntax:'<color>';inherits:true;initial-value:#ff3b3d}
+@property --d2{syntax:'<color>';inherits:true;initial-value:#c9242a}
+@property --d3{syntax:'<color>';inherits:true;initial-value:#4a1012}
+body{margin:0;background:#0d0a0b}
+a{color:#fff;text-decoration:none}a:hover{color:#ffb9b5}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}.lz,.le{background:none}
+.z{transition:--g .9s ease,--d1 .9s ease,--d2 .9s ease,--d3 .9s ease}
+.c0{--g:#c2161e;--d1:#ff4143;--d2:#cc252b;--d3:#4a1012}
+.c1{--g:#77757b;--d1:#fbfafc;--d2:#a09ea5;--d3:#2d2c30}
+.c2{--g:#6a1fb4;--d1:#b266ff;--d2:#7029bd;--d3:#261040}
+.h{font-family:Saira,'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif;font-weight:900;font-stretch:125%;font-style:italic}
+.zh .e,.en .c{display:none}
+.zh .lz,.en .le{background:#fff;color:#141112}
+body{background:#160b36}
+@keyframes slapa{0%{opacity:0;scale:1.9;rotate:-14deg}55%{opacity:1;scale:.95;rotate:2deg}100%{scale:1;rotate:0deg}}
+@keyframes slapb{0%{opacity:0;scale:1.9;rotate:-14deg}55%{opacity:1;scale:.95;rotate:2deg}100%{scale:1;rotate:0deg}}
+@keyframes dropa{0%{opacity:0;translate:0 -240%;rotate:40deg}60%{opacity:1;translate:0 8%;rotate:-6deg}100%{translate:0 0;rotate:0deg}}
+@keyframes dropb{0%{opacity:0;translate:0 -240%;rotate:40deg}60%{opacity:1;translate:0 8%;rotate:-6deg}100%{translate:0 0;rotate:0deg}}
+@keyframes outa{0%{opacity:0;translate:var(--x) var(--y);scale:.2;rotate:var(--r)}70%{opacity:1;scale:1.08}100%{translate:0 0;scale:1;rotate:0deg}}
+@keyframes outb{0%{opacity:0;translate:var(--x) var(--y);scale:.2;rotate:var(--r)}70%{opacity:1;scale:1.08}100%{translate:0 0;scale:1;rotate:0deg}}
+@keyframes namea{from{opacity:0;translate:7% 0}}@keyframes nameb{from{opacity:0;translate:7% 0}}
+.a .slap{animation:slapa .6s cubic-bezier(.3,.9,.4,1) backwards}.b .slap{animation:slapb .6s cubic-bezier(.3,.9,.4,1) backwards}
+.a .drop{animation:dropa .6s cubic-bezier(.3,.8,.4,1) .4s backwards}.b .drop{animation:dropb .6s cubic-bezier(.3,.8,.4,1) .4s backwards}
+.a .out{animation:outa .75s cubic-bezier(.2,.85,.3,1) backwards}.b .out{animation:outb .75s cubic-bezier(.2,.85,.3,1) backwards}
+.a .nm{animation:namea .45s cubic-bezier(.2,.8,.2,1) backwards}.b .nm{animation:nameb .45s cubic-bezier(.2,.8,.2,1) backwards}
+.car{transform:translate(calc(var(--mx,0)*var(--k)),calc(var(--my,0)*var(--k))) rotate(var(--t));transition:transform .35s ease-out}
+.st{transition:background-color .6s ease}
+.pc{transition:left .7s cubic-bezier(.3,1.2,.4,1),top .7s cubic-bezier(.3,1.2,.4,1),width .7s cubic-bezier(.3,1.2,.4,1)}
+.st a{color:#fff}.st a:hover{color:#d8ee4a}
+@media(max-width:700px){
+.hd{padding-top:14px!important;justify-content:space-between}.hd img{width:112px!important}
+.nv{order:3;width:100%;justify-content:space-between;gap:0!important}
+.hero{min-height:720px!important}.lg{width:92vw!important}.car{width:42vw!important}
+.c1{left:-6%!important;top:19%!important}.c2{left:62%!important;top:18%!important}.c3{left:-5%!important;top:80%!important}.c4{left:62%!important;top:79%!important}
+.st{min-height:0!important;display:flex;flex-direction:column}.box{position:relative!important;inset:auto!important;height:92vw!important}
+.cp{position:relative!important;left:auto!important;bottom:auto!important;width:auto!important;padding:0 20px;order:2}
+.pk{position:relative!important;left:auto!important;right:auto!important;bottom:auto!important;justify-content:center;order:3;padding:24px 12px 32px;gap:4px!important}
+.pk .th{width:50px!important;height:58px!important;padding:4px!important}.pk .th img{height:44px!important}.pk>button:not(.th){width:44px!important;height:44px!important}.ftc{width:44vw!important;opacity:.95}
+.ft{padding-top:72px!important}
+}
+@media(prefers-reduced-motion:reduce){.slap,.drop,.out,.nm{animation:none!important}.car,.st,.pc{transition:none!important}}
+</style>
+</head>
+<body>
+<template id="tpl">
+<div class="{{ lang }}" style="font-family: Saira, 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif; font-size: 17px; line-height: 1.6; color: #ffffff; background: #160b36; overflow: hidden">
+
+<section id="top" class="hero {{ heroAb }}" ref="{{ heroRef }}" onPointerMove="{{ heroMove }}" style="position: relative; overflow: hidden; min-height: 900px; display: flex; flex-direction: column; background: radial-gradient(ellipse 46% 44% at 50% 50%, #ff6a2b 0%, #d63a4a 34%, #5a1fa8 72%, transparent 100%), linear-gradient(180deg, #2a1470, #160b36)">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: repeating-conic-gradient(from 0deg at 50% 50%, rgba(255,255,255,.07) 0deg 4deg, transparent 4deg 12deg)"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(22,11,54,.42) 24%, transparent 26%) 0 0 / 14px 14px"></div>
+
+<header class="hd" style="position: relative; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 44px; padding: 24px clamp(20px, 4.4vw, 64px) 0">
+<a href="#top" aria-label="Drift Queen" style="display: block; line-height: 0"><img src="img/logo.webp" alt="Drift Queen" style="width: 124px; height: auto"></a>
+<nav class="nv" aria-label="Main" style="display: flex; gap: 0 32px; font-size: 16px; font-weight: 600; line-height: 44px">
+<a href="#products"><span class="c">产品</span><span class="e" lang="en">Products</span></a>
+<a href="zoom24.html">Zoom24</a>
+<a href="manual.html"><span class="c">说明书</span><span class="e" lang="en">Manual</span></a>
+<a href="#contact"><span class="c">购买</span><span class="e" lang="en">Buy</span></a>
+</nav>
+<div style="margin-left: auto; display: flex; border: 1px solid #ffffff; font-size: 15px; font-weight: 600">
+<button type="button" class="lz" onClick="{{ toZh }}" style="height: 44px; padding: 0 16px; border: 0">中文</button>
+<button type="button" class="le" onClick="{{ toEn }}" style="height: 44px; padding: 0 16px; border: 0">English</button>
+</div>
+</header>
+
+<div aria-hidden="true" style="position: absolute; inset: 0; z-index: 1; pointer-events: none">
+<div class="car c1" style="position: absolute; left: 4%; top: 14%; width: 23vw; --k: -14px; --t: -8deg"><img class="out" src="img/impreza.webp" alt="" style="display: block; width: 100%; height: auto; --x: 28vw; --y: 24vw; --r: 40deg; animation-delay: .55s"></div>
+<div class="car c2" style="position: absolute; left: 73%; top: 13%; width: 23vw; --k: 18px; --t: 7deg"><img class="out" src="img/evo.webp" alt="" style="display: block; width: 100%; height: auto; --x: -30vw; --y: 24vw; --r: -40deg; animation-delay: .7s"></div>
+<div class="car c3" style="position: absolute; left: 3%; top: 62%; width: 24vw; --k: 20px; --t: 6deg"><img class="out" src="img/fc.webp" alt="" style="display: block; width: 100%; height: auto; --x: 28vw; --y: -14vw; --r: -30deg; animation-delay: .85s"></div>
+<div class="car c4" style="position: absolute; left: 73%; top: 61%; width: 24vw; --k: -18px; --t: -6deg"><img class="out" src="img/ae86.webp" alt="" style="display: block; width: 100%; height: auto; --x: -30vw; --y: -14vw; --r: 30deg; animation-delay: 1s"></div>
+</div>
+
+<div style="position: relative; z-index: 3; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 72px 20px 56px; text-align: center">
+<h1 class="lg" style="margin: 0; width: min(980px, 64vw)">
+<button type="button" aria-label="Drift Queen" onClick="{{ again }}" style="display: block; position: relative; width: 100%; padding: 0; border: 0; background: none">
+<img class="slap" src="img/dq.webp" alt="Drift Queen" style="display: block; width: 100%; height: auto">
+<img class="drop" src="img/crown.webp" alt="" style="position: absolute; left: 45%; top: -33%; width: 17.5%; height: auto">
+</button>
+</h1>
+<p class="h" style="margin: 36px 0 0; font-size: clamp(26px, 3vw, 44px); line-height: 1.2"><span class="c">1/24 漂移车架与配件</span><span class="e" lang="en">1/24 drift chassis and parts</span></p>
+<a href="#products" style="display: inline-flex; align-items: center; height: 58px; margin-top: 28px; padding: 0 36px; background: #d8ee4a; color: #160b36; font-weight: 800; font-size: 19px"><span class="c">看产品</span><span class="e" lang="en">See the products</span></a>
+</div>
+</section>
+
+<section id="products" class="st" aria-label="产品 Products" onPointerDown="{{ down }}" onPointerUp="{{ up }}" style="position: relative; overflow: hidden; min-height: 900px; background-color: {{ ground }}; color: #160b36; touch-action: pan-y">
+<div aria-hidden="true" style="position: absolute; inset: 0; background: radial-gradient(circle, rgba(22,11,54,.13) 24%, transparent 26%) 0 0 / 16px 16px; -webkit-mask-image: linear-gradient(200deg, #000, transparent 60%); mask-image: linear-gradient(200deg, #000, transparent 60%)"></div>
+<div class="{{ ab }}" style="position: relative; z-index: 0; pointer-events: none; height: 0">
+<h2 class="h nm" aria-live="polite" style="margin: 0; padding: 44px clamp(20px, 4.4vw, 64px) 0; font-size: {{ nameSize }}; line-height: 1; letter-spacing: -0.035em; white-space: nowrap">{{ name }}</h2>
+</div>
+<div class="box {{ ab }}" style="position: absolute; inset: 0">
+<sc-for list="{{ bits }}" as="b" hint-placeholder-count="8">
+<img class="out" src="{{ b.src }}" alt="" aria-hidden="true" style="position: absolute; left: {{ b.l }}%; top: {{ b.t }}%; width: {{ b.w }}%; height: auto; transform: rotate({{ b.a }}deg); --x: {{ b.x }}vw; --y: {{ b.y }}vw; --r: {{ b.r }}deg; animation-delay: {{ b.d }}ms">
+</sc-for>
+<sc-for list="{{ trio }}" as="p" hint-placeholder-count="3">
+<button type="button" class="pc" aria-label="{{ p.label }}" aria-pressed="{{ p.on }}" onClick="{{ p.pick }}" style="position: absolute; left: {{ p.l }}%; top: {{ p.t }}%; width: {{ p.w }}%; z-index: {{ p.z }}; transform: translate(-50%, -50%); padding: 0; border: 0; background: none">
+<img class="out" src="{{ p.src }}" alt="" style="display: block; width: 100%; height: auto; pointer-events: none; --x: 0vw; --y: 6vw; --r: {{ p.r }}deg; animation-delay: {{ p.d }}ms">
+</button>
+</sc-for>
+</div>
+<div class="cp" style="position: absolute; z-index: 4; left: clamp(20px, 4.4vw, 64px); bottom: 52px; width: 400px">
+<p class="h" style="margin: 0; font-size: 28px; line-height: 1.25">{{ head }}</p>
+<p style="margin: 10px 0 0; font-weight: 500">{{ text }}</p>
+<div role="group" aria-label="颜色 Color" style="display: flex; gap: 8px; margin: 18px 0 22px">
+<sc-for list="{{ colors }}" as="c" hint-placeholder-count="3">
+<button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.pick }}" style="display: flex; align-items: center; gap: 8px; height: 46px; padding: 0 16px 0 12px; border: 2px solid #160b36; background: {{ c.bg }}; color: {{ c.fg }}; font-weight: 700"><span style="width: 18px; height: 18px; border-radius: 50%; border: 2px solid {{ c.fg }}; background: {{ c.dot }}"></span>{{ c.name }}</button>
+</sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-if value="{{ isCar }}" hint-placeholder-val="{{ true }}"><a href="zoom24.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">进入 Zoom24</span><span class="e" lang="en">Go to Zoom24</span></a></sc-if>
+<sc-if value="{{ notCar }}" hint-placeholder-val="{{ false }}"><a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a></sc-if>
+</div>
+</div>
+<div class="pk" role="group" aria-label="选择产品 Choose a product" style="position: absolute; z-index: 4; right: clamp(20px, 4.4vw, 64px); bottom: 44px; display: flex; align-items: center; gap: 10px">
+<button type="button" aria-label="{{ prevLabel }}" onClick="{{ prev }}" style="flex: none; width: 48px; height: 48px; border: 2px solid #160b36; border-radius: 50%; background: none; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 11H3M9 4l-7 7 7 7"></path></svg></button>
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="5">
+<button type="button" class="th" aria-label="{{ t.label }}" aria-pressed="{{ t.on }}" onClick="{{ t.pick }}" style="width: 88px; height: 84px; padding: 6px; border: 0; border-bottom: 4px solid {{ t.line }}; background: none; display: grid; place-items: center"><img src="{{ t.src }}" alt="" style="display: block; width: 100%; height: 66px; object-fit: contain; pointer-events: none"></button>
+</sc-for>
+<button type="button" aria-label="{{ nextLabel }}" onClick="{{ next }}" style="flex: none; width: 48px; height: 48px; border: 2px solid #160b36; border-radius: 50%; background: none; display: grid; place-items: center"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 11h17M13 4l7 7-7 7"></path></svg></button>
+</div>
+<div aria-hidden="true" style="position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0"><sc-for list="{{ warm }}" as="w" hint-placeholder-count="6"><img src="{{ w.src }}" alt=""></sc-for></div>
+</section>
+
+<section style="background: #ffffff; color: #160b36; padding: 88px clamp(20px, 4.4vw, 64px); display: flex; flex-wrap: wrap; align-items: center; gap: 32px 64px">
+<div style="flex: 1 1 min(100%, 360px); min-width: 0">
+<h2 class="h" style="margin: 0; font-size: clamp(42px, 6vw, 88px); line-height: 1.05"><span class="c">自己装，<br>一步步来</span><span class="e" lang="en">Build it<br>step by step</span></h2>
+<p style="margin: 20px 0 28px; max-width: 420px; font-weight: 500"><span class="c">Zoom24 的互动说明书共 30 步，零件一个个弹出来，点一下就装上。</span><span class="e" lang="en">The interactive Zoom24 manual has 30 steps. Parts pop out one by one, and a tap puts them together.</span></p>
+<a href="manual.html" style="display: inline-flex; align-items: center; height: 56px; padding: 0 30px; background: #160b36; font-weight: 800; font-size: 18px"><span class="c">打开说明书</span><span class="e" lang="en">Open the manual</span></a>
+</div>
+<a href="manual.html" aria-label="打开说明书 Open the manual" style="flex: 1.5 1 min(100%, 460px); min-width: 0; display: block"><img src="img/r29.webp" alt="Zoom24 装配图" style="display: block; width: 100%; height: auto"></a>
+</section>
+
+<footer id="contact" class="ft" style="position: relative; overflow: hidden; background: radial-gradient(ellipse 50% 90% at 82% 90%, #ff6a2b 0%, #d63a4a 34%, #5a1fa8 74%, transparent 100%), #1f0f55; padding: 104px clamp(20px, 4.4vw, 64px) 36px">
+<img class="ftc" src="img/s13.webp" alt="" aria-hidden="true" style="position: absolute; right: 4%; bottom: 40px; width: 32vw; height: auto; transform: rotate(-5deg)">
+<div style="position: relative">
+<img src="img/dq.webp" alt="Drift Queen" style="display: block; width: min(430px, 76vw); height: auto">
+<p style="margin: 28px 0 24px; max-width: 420px; font-weight: 500"><span class="c">淘宝店铺「蚊车宅急送」。车架以散件发货，组装后不退换。</span><span class="e" lang="en">Sold on Taobao by 蚊车宅急送. The chassis ships as a kit and can't be returned once assembled.</span></p>
+<a href="https://e.tb.cn/h.QaecBlwMw90HYk3?tk=lPg26sK00Np" style="display: inline-flex; align-items: center; height: 58px; padding: 0 36px; background: #d8ee4a; color: #160b36; font-weight: 800; font-size: 19px"><span class="c">去淘宝购买</span><span class="e" lang="en">Buy on Taobao</span></a>
+<p style="margin: 96px 0 0; font-size: 15px">© 2026 Drift Queen</p>
+</div>
+</footer>
+</div>
+</template>
+<div id="root"></div>
+<script src="assets/runtime.js"></script>
+<script>
+// 每个产品：名称、字号、底色、文案、三色图片（红、黑、紫）、主图宽度（占画面 %）
+const ITEMS = [
+  { zh: 'ZOOM24', en: 'ZOOM24', fz: 20.4, fe: 20.4, g: '#d2e63c', w: 58, side: 21,
+    hz: '1/24 后驱漂移车架', he: '1/24 RWD drift chassis', tz: '铝合金、锻碳与金属结构。避震、TOE、Caster 和阿克曼都能快调。', te: 'Aluminum alloy, forged carbon and metal. Shocks, toe, caster and Ackermann all adjust quickly.',
+    src: ['img/red.webp', 'img/black.webp', 'img/purple.webp'] },
+  { zh: '舵机', en: 'SERVO', fz: 27, fe: 22, g: '#ff9436', w: 34, side: 15,
+    hz: '前出线或后出线', he: 'Front or rear wire exit', tz: '外壳印有棋盘格和 Drift Queen 标识，和车架同色。', te: 'Checkered Drift Queen case, color-matched to the chassis.',
+    src: ['img/servo_r.webp', 'img/servo_k.webp', 'img/servo_p.webp'] },
+  { zh: '陀螺仪', en: 'GYRO', fz: 26, fe: 28, g: '#c6b3ff', w: 44, side: 18,
+    hz: '5 档超稳陀螺仪', he: 'Five-setting gyro', tz: '附连接线，三色外壳可选。', te: 'Comes with its cable, in three case colors.',
+    src: ['img/gyro_r.webp', 'img/gyro_k.webp', 'img/gyro_p.webp'] },
+  { zh: '外转子套装', en: 'OUTRUNNER', fz: 17, fe: 13.4, g: '#8fd8f7', w: 48, side: 20,
+    hz: '电机加电调', he: 'Motor and ESC', tz: '电机标注 6000KV，电机和电调配成一套。', te: 'A matched set, with the motor marked 6000KV.',
+    src: ['img/motor_r.webp', 'img/motor_k.webp', 'img/motor_p.webp'] },
+  { zh: '隐形车壳柱', en: 'BODY POSTS', fz: 17, fe: 12.9, g: '#efeae0', w: 36, side: 16,
+    hz: '成套车壳柱', he: 'Complete post set', tz: '车架不含车壳柱，装车壳时另配。', te: 'The chassis does not include body posts, so add these when you fit a shell.',
+    src: ['img/post_r.webp', 'img/post_k.webp', 'img/post_p.webp'] }
+];
+const BIT = ['img/part32.webp', 'img/part14.webp', 'img/part79.webp', 'img/part28.webp', 'img/part33.webp', 'img/part47.webp', 'img/part71.webp', 'img/part31.webp'];
+const SPOT = [[31, 30, 7], [70, 20, 5], [76, 76, 6], [36, 66, 5], [88, 34, 7], [29, 38, 6], [69, 71, 5], [47, 22, 7]];
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem('zoom24') || '{}'); } catch (e) {}
+    this.state = { i: [0, 1, 2].includes(s.i) ? s.i : 0, lang: s.lang === 'en' ? 'en' : 'zh', p: 0, tick: 0, hero: 0 };
+    this.el = null;
+    this.heroRef = (el) => { this.el = el; };
+  }
+  put(q) {
+    this.setState(q);
+    try { localStorage.setItem('zoom24', JSON.stringify({ i: this.state.i, lang: this.state.lang, ...q })); } catch (e) {}
+  }
+  go(p) { this.setState((s) => ({ p: (p + ITEMS.length) % ITEMS.length, tick: s.tick + 1 })); }
+  renderVals() {
+    const { i, lang, p, tick, hero } = this.state;
+    const z = lang === 'zh', it = ITEMS[p], n = ITEMS.length;
+    const nm = (k) => { const q = ITEMS[(k + n) % n]; return z ? q.zh : q.en; };
+    const names = z ? ['红', '黑', '紫'] : ['Red', 'Black', 'Purple'];
+    const side = [{ l: 17, t: 47 }, { l: 87.5, t: 58 }];
+    return {
+      lang, heroRef: this.heroRef,
+      toZh: () => this.put({ lang: 'zh' }), toEn: () => this.put({ lang: 'en' }),
+      heroAb: hero % 2 ? 'b' : 'a', again: () => this.setState({ hero: hero + 1 }),
+      heroMove: (e) => {
+        if (!this.el || e.pointerType === 'touch' || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const r = this.el.getBoundingClientRect();
+        this.el.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+        this.el.style.setProperty('--my', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+      },
+      ground: it.g, ab: tick % 2 ? 'b' : 'a', name: nm(p), nameSize: 'clamp(40px, ' + (z ? it.fz : it.fe) + 'vw, ' + Math.round((z ? it.fz : it.fe) * 16) + 'px)',
+      head: z ? it.hz : it.he, text: z ? it.tz : it.te, isCar: p === 0, notCar: p !== 0,
+      trio: it.src.map((src, k) => {
+        const main = k === i, s = side[(k - i + 3) % 3 - 1];
+        return { src, l: main ? 58 : s.l, t: main ? 50 : s.t, w: main ? it.w : it.side, z: main ? 2 : 1, r: main ? -10 : 20, d: main ? 60 : 240 + k * 60,
+          on: main ? 'true' : 'false', label: nm(p) + ' ' + names[k], pick: () => this.put({ i: k }) };
+      }),
+      bits: BIT.map((src, k) => { const [l, t, w] = SPOT[(k + p) % 8]; return { src, l, t, w, a: (k * 47 + p * 31) % 70 - 35, x: ((58 - l) * .9).toFixed(1), y: ((50 - t) * .55).toFixed(1), r: k % 2 ? 160 : -160, d: 160 + k * 55 }; }),
+      colors: names.map((name, k) => ({ name, on: k === i ? 'true' : 'false', bg: k === i ? '#160b36' : 'transparent', fg: k === i ? '#ffffff' : '#160b36', dot: ['#d3222a', '#17171a', '#7a2bc4'][k], pick: () => this.put({ i: k }) })),
+      thumbs: ITEMS.map((q, k) => ({ src: q.src[i], label: nm(k), on: k === p ? 'true' : 'false', line: k === p ? '#160b36' : 'transparent', pick: () => this.go(k) })),
+      prev: () => this.go(p - 1), next: () => this.go(p + 1), prevLabel: nm(p - 1), nextLabel: nm(p + 1),
+      warm: [...ITEMS[(p + 1) % n].src, ...ITEMS[(p - 1 + n) % n].src].map((src) => ({ src })),
+      down: (e) => { this.sx = e.clientX; this.sy = e.clientY; },
+      up: (e) => { const dx = e.clientX - (this.sx ?? e.clientX), dy = e.clientY - (this.sy ?? e.clientY); this.sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > 1.6 * Math.abs(dy)) this.go(p + (dx < 0 ? 1 : -1)); }
+    };
+  }
+}
+mount(Component);
+</script>
+</body>
+</html>
